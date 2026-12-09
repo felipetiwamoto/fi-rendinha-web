@@ -1,0 +1,65 @@
+.appointment_card_component {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-sm) 20px;
+	padding: 16px 20px;
+}
+
+.appointment_card_component__time {
+	display: flex;
+	flex-direction: column;
+	min-width: 72px;
+	padding-right: 20px;
+	border-right: var(--rule-hair) solid var(--line);
+}
+
+.appointment_card_component__start {
+	font-family: var(--font-mono);
+	font-size: 20px;
+	font-weight: 500;
+	line-height: 1.2;
+}
+
+.appointment_card_component__end {
+	font-family: var(--font-mono);
+	font-size: 12px;
+	color: var(--muted);
+}
+
+.appointment_card_component__content {
+	display: flex;
+	flex: 1 1 240px;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+
+.appointment_card_component__heading {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+.appointment_card_component__title {
+	font-family: var(--font-body);
+	font-size: 15px;
+	font-weight: 500;
+	letter-spacing: 0;
+}
+
+.appointment_card_component__meta {
+	font-size: 14px;
+	color: var(--text-2);
+}
+
+.appointment_card_component__price {
+	font-family: var(--font-mono);
+}
+
+.appointment_card_component__actions {
+	display: flex;
+	align-items: center;
+	gap: var(--space-xs);
+}

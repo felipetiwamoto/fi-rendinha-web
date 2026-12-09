@@ -1,53 +1,34 @@
-/* tabela larga rola sozinha no celular; a página não */
-.orders_page__table_wrapper {
-	overflow-x: auto;
-	border-top: var(--rule-hair) solid var(--color-ink);
-	background: var(--color-paper-2);
+.orders_page__toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: var(--space-sm) var(--space-lg);
 }
 
-.orders_page__table {
-	width: 100%;
-	min-width: 820px;
-	border-collapse: collapse;
+.orders_page__tabs {
+	flex: 1 1 420px;
+	min-width: 0;
 }
 
-.orders_page__head {
-	padding: var(--space-xs) var(--space-sm);
-	text-align: left;
-	font-size: var(--text-sm);
-	font-weight: 600;
-	color: var(--color-muted);
-	border-bottom: var(--rule-hair) solid var(--color-rule);
+.orders_page__count {
+	display: inline-block;
+	min-width: 20px;
+	margin-left: 6px;
+	padding: 0 6px;
+	border-radius: var(--radius-pill);
+	background: var(--accent-soft);
+	color: var(--text);
+	font-family: var(--font-mono);
+	font-size: 12px;
+	line-height: 20px;
+	text-align: center;
 }
 
-.orders_page__head--number {
-	text-align: right;
+.orders_page__search {
+	flex: 0 1 300px;
 }
 
-.orders_page__item td {
-	padding: var(--space-sm);
-	vertical-align: middle;
-	border-bottom: var(--rule-hair) solid var(--color-rule);
-}
-
-.orders_page__item--closed td {
-	color: var(--color-muted);
-}
-
-.orders_page__number {
-	font-weight: 600;
-}
-
-.orders_page__date {
-	font-size: var(--text-sm);
-	white-space: nowrap;
-}
-
-.orders_page__text {
-	font-size: var(--text-sm);
-}
-
-.orders_page__total {
-	text-align: right;
-	white-space: nowrap;
+.orders_page__pagination {
+	align-self: center;
 }

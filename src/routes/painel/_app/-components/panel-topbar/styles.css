@@ -1,0 +1,50 @@
+.panel_topbar_component {
+	position: sticky;
+	top: 0;
+	z-index: var(--z-sticky);
+	min-height: 60px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-sm);
+	padding: 8px 24px;
+	background: var(--surface);
+	border-bottom: var(--rule-hair) solid var(--line);
+}
+
+.panel_topbar_component__start,
+.panel_topbar_component__end {
+	display: flex;
+	align-items: center;
+	gap: var(--space-xs);
+	min-width: 0;
+}
+
+.panel_topbar_component__menu_button {
+	display: none;
+}
+
+.panel_topbar_component__account {
+	max-width: 24ch;
+	overflow: hidden;
+	font-size: 14px;
+	color: var(--muted);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+@media (max-width: 60rem) {
+	.panel_topbar_component {
+		padding-inline: 12px;
+	}
+
+	.panel_topbar_component__menu_button {
+		display: inline-flex;
+	}
+}
+
+@media (max-width: 40rem) {
+	.panel_topbar_component__account {
+		display: none;
+	}
+}

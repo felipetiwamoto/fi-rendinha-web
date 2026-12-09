@@ -1,16 +1,15 @@
 .auth_heading_component {
 	display: grid;
-	gap: var(--space-2xs);
+	gap: 6px;
 	margin-bottom: var(--space-lg);
-	text-align: center;
-	justify-items: center;
 }
 
 .auth_heading_component__title {
-	font-size: var(--text-2xl);
+	font-size: 26px;
+	line-height: 1.15;
 }
 
 .auth_heading_component__subtitle {
-	color: var(--color-muted);
-	font-size: var(--text-sm);
+	font-size: 15px;
+	color: var(--muted);
 }

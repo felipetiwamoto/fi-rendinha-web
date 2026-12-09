@@ -1,6 +1,7 @@
 import { Button } from '@mantine/core'
 import type { JSX } from 'react'
 import { QuantityStepperComponent } from '../../../../../components/ui/quantity-stepper/index.tsx'
+import { TagComponent } from '../../../../../components/ui/tag/index.tsx'
 import { formatMoney } from '../../../../../domain/money/index.ts'
 import { MAX_QUANTITY } from '../../../../../stores/cart/index.ts'
 import './styles.css'
@@ -28,17 +29,22 @@ export const ProductCardComponent = ({
 				{productTags.length > 0 && (
 					<ul className={`${block}__tags`} aria-label="Tags">
 						{productTags.map((tag) => (
-							<li key={tag.id} className={`${block}__tag`}>
-								{tag.name}
+							<li key={tag.id}>
+								<TagComponent label={tag.name} />
 							</li>
 						))}
 					</ul>
 				)}
 			</div>
 			<div className={`${block}__footer`}>
-				<p className={`${block}__price num`}>{formatMoney(product.priceCents)}</p>
+				<p className={`${block}__price`}>{formatMoney(product.priceCents)}</p>
 				{quantity === 0 ? (
-					<Button size="sm" disabled={disabled} onClick={onAdd} aria-label={`Adicionar ${product.name}`}>
+					<Button
+						variant="light"
+						disabled={disabled}
+						onClick={onAdd}
+						aria-label={`Adicionar ${product.name}`}
+					>
 						Adicionar
 					</Button>
 				) : (

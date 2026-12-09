@@ -9,6 +9,7 @@ import type { CustomerProfile } from '../../../api/customer-profile/types.ts'
 import type { DeliveryAddress } from '../../../api/orders/types.ts'
 import { queryKeys } from '../../../api/query-keys.ts'
 import { DeliveryAddressFieldsComponent } from '../../../components/delivery-address-fields/index.tsx'
+import { CardComponent } from '../../../components/ui/card/index.tsx'
 import { PageHeaderComponent } from '../../../components/ui/page-header/index.tsx'
 import { PhoneInputComponent } from '../../../components/ui/phone-input/index.tsx'
 import {
@@ -65,8 +66,9 @@ const CustomerDataFormComponent = ({ initial, email }: CustomerDataFormComponent
 			}}
 			noValidate
 		>
-			<Stack gap="xl">
-				<section className={`${block}__section`}>
+			<Stack gap="lg">
+				<CardComponent padding="md" className={`${block}__section`}>
+					<CardComponent.Header title="Contato" />
 					<TextInput
 						label="Nome"
 						description="Vai nos seus pedidos e na mensagem do WhatsApp."
@@ -82,9 +84,10 @@ const CustomerDataFormComponent = ({ initial, email }: CustomerDataFormComponent
 						onChange={setPhone}
 						error={submitted ? phoneError : undefined}
 					/>
-				</section>
+				</CardComponent>
 
-				<section className={`${block}__section`}>
+				<CardComponent padding="md" className={`${block}__section`}>
+					<CardComponent.Header title="Endereço de entrega" />
 					<Switch
 						label="Guardar um endereço de entrega"
 						description="Ele já vem preenchido quando você escolher entrega."
@@ -98,7 +101,7 @@ const CustomerDataFormComponent = ({ initial, email }: CustomerDataFormComponent
 							onChange={setAddress}
 						/>
 					)}
-				</section>
+				</CardComponent>
 
 				{save.error && <Alert color="red">{save.error.message}</Alert>}
 

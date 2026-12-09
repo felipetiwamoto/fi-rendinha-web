@@ -1,6 +1,8 @@
 import { NumberInput } from '@mantine/core'
 import type { JSX } from 'react'
 import { calculateDeliveryFee } from '../../../../../domain/delivery-fee/index.ts'
+import { InputAddonComponent } from '../../../../../components/ui/input-addon/index.tsx'
+import { NoticeComponent } from '../../../../../components/ui/notice/index.tsx'
 import { MoneyInputComponent } from '../../../../../components/ui/money-input/index.tsx'
 import { formatMoney } from '../../../../../domain/money/index.ts'
 import './styles.css'
@@ -44,7 +46,9 @@ export const DeliveryPricingFieldsComponent = ({
 				<NumberInput
 					label="Entrega até"
 					description="Mais longe, não entrega."
-					suffix=" km"
+					hideControls
+					rightSection={<InputAddonComponent>km</InputAddonComponent>}
+					rightSectionWidth={52}
 					decimalSeparator=","
 					decimalScale={1}
 					min={0.5}
@@ -54,10 +58,10 @@ export const DeliveryPricingFieldsComponent = ({
 					onChange={(next) => onChange({ ...value, maxDistanceKm: toNumber(next) })}
 				/>
 			</div>
-			<p className={`${block}__hint`}>
-				A distância é estimada em linha reta entre a loja e o endereço, com 30% a mais para as ruas. Exemplos:{' '}
-				<span className="num">{examples.join('; ')}</span>.
-			</p>
+			<NoticeComponent>
+				Exemplos: <span className={`${block}__examples`}>{examples.join(' · ')}</span>. A distância é estimada
+				em linha reta entre a loja e o endereço, com 30% a mais para as ruas.
+			</NoticeComponent>
 		</div>
 	)
 }

@@ -1,0 +1,45 @@
+.product_table_component__name {
+	display: block;
+	font-weight: 500;
+}
+
+.product_table_component__description {
+	display: block;
+	max-width: 320px;
+	overflow: hidden;
+	font-size: 13px;
+	color: var(--muted);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.product_table_component__text {
+	color: var(--text-2);
+}
+
+.product_table_component__tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.product_table_component__head--number,
+.product_table_component__price {
+	text-align: right;
+}
+
+.product_table_component__price {
+	font-family: var(--font-mono);
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.product_table_component__actions {
+	text-align: right;
+	white-space: nowrap;
+}
+
+.product_table_component__item--inactive .product_table_component__name,
+.product_table_component__item--inactive .product_table_component__price {
+	color: var(--muted);
+}

@@ -12,21 +12,22 @@ const ServicesPageCopyPage = (_props: ServicesPageCopyPageProps): JSX.Element =>
 	const profile = useQuery({ queryKey: queryKeys.storeProfile, queryFn: myStoreApi.getProfile })
 
 	return (
-		<div>
+		<>
 			<PageHeaderComponent
 				title="Página de serviços"
 				description="O título e a descrição que o cliente lê antes de escolher um horário."
 			/>
 			{profile.error && <Alert color="red">{profile.error.message}</Alert>}
-			{profile.isLoading && <Skeleton height={240} radius="md" />}
+			{profile.isLoading && <Skeleton height={320} radius="lg" />}
 			{profile.data && (
 				<PageCopyFormComponent
 					initial={profile.data.servicesPage}
+					storeName={profile.data.name}
 					publicPath={`/loja/servicos/${profile.data.publicSlug}`}
 					onSave={myStoreApi.updateServicesPage}
 				/>
 			)}
-		</div>
+		</>
 	)
 }
 

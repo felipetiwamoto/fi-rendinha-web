@@ -2,5 +2,6 @@ import type { StatusTone } from '../../../domain/status-machine/types.ts'
 
 export type StatusBadgeComponentProps = {
 	label: string
-	tone: StatusTone
+	/** "neutral" é o selo sem situação, ex.: a modalidade do pedido. */
+	tone: StatusTone | 'neutral'
 }

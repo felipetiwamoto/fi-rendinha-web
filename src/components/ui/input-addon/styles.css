@@ -1,0 +1,30 @@
+.mantine-Input-section:has(> .input_addon_component) {
+	top: 1px;
+	bottom: 1px;
+	height: auto;
+	background: var(--surface-2);
+	color: var(--muted);
+	pointer-events: none;
+}
+
+.mantine-Input-section[data-position='left']:has(> .input_addon_component) {
+	left: 1px;
+	border-right: var(--rule-hair) solid var(--line);
+	border-radius: 7px 0 0 7px;
+}
+
+.mantine-Input-section[data-position='right']:has(> .input_addon_component) {
+	right: 1px;
+	border-left: var(--rule-hair) solid var(--line);
+	border-radius: 0 7px 7px 0;
+}
+
+.input_addon_component {
+	padding-inline: 12px;
+	font-size: 14px;
+	white-space: nowrap;
+}
+
+.input_addon_component--mono {
+	font-family: var(--font-mono);
+}

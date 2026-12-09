@@ -1,21 +1,64 @@
-.service_schedule_page__form {
+.service_schedule_page__columns {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: stretch;
+	gap: var(--space-md);
+}
+
+.service_schedule_page__settings {
+	display: flex;
+	flex: 999 1 420px;
+	flex-direction: column;
+	gap: var(--space-md);
+}
+
+.service_schedule_page__field {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 8px;
+}
+
+.service_schedule_page__label {
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.service_schedule_page__preview {
+	flex: 1 1 280px;
+	min-width: 0;
+}
+
+.service_schedule_page__hint {
+	font-size: 14px;
+	color: var(--muted);
+}
+
+.service_schedule_page__slots {
 	display: grid;
-	gap: var(--space-xl);
-	max-width: 720px;
+	grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+	gap: 6px;
 }
 
-.service_schedule_page__section {
-	display: grid;
-	gap: var(--space-sm);
+.service_schedule_page__slot,
+.service_schedule_page__more {
+	padding: 8px 0;
+	border: var(--rule-hair) solid var(--line);
+	border-radius: var(--radius-control);
+	background: var(--surface);
+	font-family: var(--font-mono);
+	font-size: 13px;
+	text-align: center;
 }
 
-.service_schedule_page__subtitle {
-	font-size: var(--text-lg);
+.service_schedule_page__more {
+	border-style: dashed;
+	color: var(--muted);
 }
 
-.service_schedule_page__description {
-	font-size: var(--text-sm);
-	color: var(--color-muted);
+.service_schedule_page__schedule_header {
+	padding: 24px 24px 8px;
+	border-bottom: var(--rule-hair) solid var(--line);
 }
 
 /* a barra de salvar acompanha a rolagem: a lista de dias é longa */
@@ -23,7 +66,11 @@
 	position: sticky;
 	bottom: 0;
 	z-index: var(--z-sticky);
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: var(--space-xs);
 	padding: var(--space-sm) 0;
-	background: var(--color-paper);
-	border-top: var(--rule-hair) solid var(--color-ink);
+	background: var(--bg);
+	border-top: var(--rule-hair) solid var(--line);
 }

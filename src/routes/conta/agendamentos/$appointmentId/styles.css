@@ -11,20 +11,19 @@
 }
 
 .customer_appointment_page__title {
-	font-family: var(--font-display);
-	font-size: var(--text-3xl);
-	font-weight: 800;
+	font-size: clamp(26px, 3.4vw, 32px);
+	letter-spacing: -0.03em;
 	overflow-wrap: break-word;
 	min-width: 0;
 }
 
 .customer_appointment_page__when {
-	font-size: var(--text-lg);
-	font-weight: 600;
+	font-size: 17px;
+	font-weight: 500;
 }
 
 .customer_appointment_page__store {
-	color: var(--color-ink-2);
+	color: var(--text-2);
 }
 
 .customer_appointment_page__facts {
@@ -39,8 +38,8 @@
 }
 
 .customer_appointment_page__label {
-	font-size: var(--text-sm);
-	color: var(--color-muted);
+	font-size: 13px;
+	color: var(--muted);
 }
 
 .customer_appointment_page__section {
@@ -49,6 +48,6 @@
 }
 
 .customer_appointment_page__subtitle {
-	font-size: var(--text-lg);
-	font-weight: 600;
+	font-size: 17px;
+	font-weight: 500;
 }

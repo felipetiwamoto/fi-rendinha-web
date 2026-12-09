@@ -1,11 +1,13 @@
-import { Alert, Button, Group, Skeleton, Switch } from '@mantine/core'
+import { Alert, Button, Group, Skeleton } from '@mantine/core'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState, type JSX } from 'react'
 import { queryKeys } from '../../../../api/query-keys.ts'
 import { getEnabledFulfillments, myStoreApi } from '../../../../api/stores/index.ts'
 import type { FulfillmentSettings } from '../../../../api/stores/types.ts'
+import { CardComponent } from '../../../../components/ui/card/index.tsx'
 import { PageHeaderComponent } from '../../../../components/ui/page-header/index.tsx'
+import { SwitchRowComponent } from '../../../../components/ui/switch-row/index.tsx'
 import { showSuccessNotification } from '../../../../utils/notifications/index.ts'
 import { DeliveryPricingFieldsComponent } from '../-components/delivery-pricing-fields/index.tsx'
 import './styles.css'
@@ -48,17 +50,16 @@ const FulfillmentFormComponent = ({ initial }: FulfillmentFormComponentProps): J
 
 	return (
 		<div className={`${block}__form`}>
-			<ul className={`${block}__list`}>
-				{OPTIONS.map((option) => {
-					const checked = draft[option.key]
-					// a última modalidade ligada não pode ser desligada: a regra exige pelo menos uma
-					const isLastEnabled = checked && enabledCount === 1
+			{OPTIONS.map((option) => {
+				const checked = draft[option.key]
+				// a última modalidade ligada não pode ser desligada: a regra exige pelo menos uma
+				const isLastEnabled = checked && enabledCount === 1
 
-					return (
-						<li key={option.key} className={`${block}__item`}>
-							<Switch
-								size="md"
-								label={option.label}
+				return (
+					<CardComponent key={option.key} padding="none" tone={checked ? 'success' : 'default'}>
+						<div className={`${block}__option`}>
+							<SwitchRowComponent
+								title={option.label}
 								description={
 									isLastEnabled
 										? 'Pelo menos uma modalidade precisa ficar ligada.'
@@ -66,20 +67,20 @@ const FulfillmentFormComponent = ({ initial }: FulfillmentFormComponentProps): J
 								}
 								checked={checked}
 								disabled={isLastEnabled}
-								onChange={(event) => setDraft({ ...draft, [option.key]: event.currentTarget.checked })}
+								onChange={(next) => setDraft({ ...draft, [option.key]: next })}
 							/>
-							{option.key === 'delivery' && checked && (
-								<div className={`${block}__fee`}>
-									<DeliveryPricingFieldsComponent
-										value={draft.deliveryPricing}
-										onChange={(deliveryPricing) => setDraft({ ...draft, deliveryPricing })}
-									/>
-								</div>
-							)}
-						</li>
-					)
-				})}
-			</ul>
+						</div>
+						{option.key === 'delivery' && checked && (
+							<div className={`${block}__fee`}>
+								<DeliveryPricingFieldsComponent
+									value={draft.deliveryPricing}
+									onChange={(deliveryPricing) => setDraft({ ...draft, deliveryPricing })}
+								/>
+							</div>
+						)}
+					</CardComponent>
+				)
+			})}
 
 			{save.error && <Alert color="red">{save.error.message}</Alert>}
 
@@ -96,7 +97,7 @@ const FulfillmentPage = (_props: FulfillmentPageProps): JSX.Element => {
 	const settings = useQuery({ queryKey: queryKeys.fulfillmentSettings, queryFn: myStoreApi.getFulfillmentSettings })
 
 	return (
-		<div className={block}>
+		<>
 			<PageHeaderComponent
 				title="Modalidades de atendimento"
 				description="Como o cliente recebe o pedido. Ele escolhe uma destas ao finalizar a compra."
@@ -104,7 +105,7 @@ const FulfillmentPage = (_props: FulfillmentPageProps): JSX.Element => {
 			{settings.error && <Alert color="red">{settings.error.message}</Alert>}
 			{settings.isLoading && <Skeleton height={320} radius="md" />}
 			{settings.data && <FulfillmentFormComponent initial={settings.data} />}
-		</div>
+		</>
 	)
 }
 

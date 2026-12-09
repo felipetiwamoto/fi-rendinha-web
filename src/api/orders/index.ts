@@ -7,6 +7,7 @@ export const STORE_ORDERS_PAGE_SIZE = 20
 /** Painel da loja: só os pedidos da própria loja (a API filtra pelo token). */
 export const storeOrdersApi = {
 	list: (page: number): Promise<Page<Order>> => storeRequest('/my-store/orders', { query: { page } }),
+	get: (orderId: string): Promise<Order> => storeRequest(`/my-store/orders/${orderId}`),
 	act: (orderId: string, action: OrderAction): Promise<Order> =>
 		storeRequest(`/my-store/orders/${orderId}/actions`, { method: 'POST', body: { action } }),
 }

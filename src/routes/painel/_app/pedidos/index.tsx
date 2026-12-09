@@ -1,19 +1,17 @@
-import { Button, Group, Pagination } from '@mantine/core'
-import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { Button, Pagination, Tabs, TextInput } from '@mantine/core'
+import { useQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
-import type { JSX } from 'react'
+import { useState, type JSX } from 'react'
 import { storeOrdersApi } from '../../../../api/orders/index.ts'
 import type { Order } from '../../../../api/orders/types.ts'
 import { queryKeys } from '../../../../api/query-keys.ts'
+import { CardComponent } from '../../../../components/ui/card/index.tsx'
+import { IconComponent } from '../../../../components/ui/icon/index.tsx'
 import { PageHeaderComponent } from '../../../../components/ui/page-header/index.tsx'
 import { QueryStateComponent } from '../../../../components/ui/query-state/index.tsx'
-import { StatusBadgeComponent } from '../../../../components/ui/status-badge/index.tsx'
-import { formatMoney } from '../../../../domain/money/index.ts'
-import { Viewer, type OrderAction } from '../../../../domain/order-status/enums.ts'
-import { FULFILLMENT_LABELS, getOrderStatusPresentation, isOrderOpen } from '../../../../domain/order-status/index.ts'
-import { formatDateTime, formatTime } from '../../../../utils/format/index.ts'
-import { showSuccessNotification } from '../../../../utils/notifications/index.ts'
-import { OrderDetailComponent } from '../-components/order-detail/index.tsx'
+import { formatTime } from '../../../../utils/format/index.ts'
+import { OrderTableComponent } from '../-components/order-table/index.tsx'
+import { ORDERS_TAB_LABELS, ORDERS_TAB_STATUSES, OrdersTab } from './enums.ts'
 import './styles.css'
 import type { OrdersPageProps, OrdersSearch } from './types.ts'
 
@@ -25,10 +23,32 @@ const block = 'orders_page'
  */
 const REFRESH_INTERVAL_MS = 30_000
 
+const TABS = Object.values(OrdersTab)
+
+const isOrdersTab = (value: unknown): value is OrdersTab => {
+	return TABS.includes(value as OrdersTab)
+}
+
+const filterByTab = (orders: Order[], tab: OrdersTab): Order[] => {
+	if (tab === OrdersTab.ALL) return orders
+
+	return orders.filter((order) => ORDERS_TAB_STATUSES[tab].includes(order.status))
+}
+
+/** Busca pelo número ("12", "#12") ou por parte do nome do cliente. */
+const filterBySearch = (orders: Order[], search: string): Order[] => {
+	const term = search.trim().replace(/^#/, '').toLocaleLowerCase('pt-BR')
+	if (term === '') return orders
+
+	return orders.filter(
+		(order) => String(order.number) === term || order.customer.name.toLocaleLowerCase('pt-BR').includes(term),
+	)
+}
+
 const OrdersPage = (_props: OrdersPageProps): JSX.Element => {
-	const { page = 1, pedido } = Route.useSearch()
+	const { page = 1, aba = OrdersTab.ALL } = Route.useSearch()
 	const navigate = Route.useNavigate()
-	const queryClient = useQueryClient()
+	const [search, setSearch] = useState<string>('')
 
 	const orders = useQuery({
 		queryKey: queryKeys.storeOrders(page),
@@ -40,28 +60,26 @@ const OrdersPage = (_props: OrdersPageProps): JSX.Element => {
 
 	const items = orders.data?.items ?? []
 	const totalPages = orders.data?.totalPages ?? 1
-	const openCount = items.filter((order) => isOrderOpen(order.status)).length
-	const selected = items.find((order) => order.id === pedido) ?? null
+	const visible = filterBySearch(filterByTab(items, aba), search)
+	const updatedAt = orders.data ? formatTime(new Date(orders.dataUpdatedAt).toISOString()) : null
 
 	const updateSearch = (next: OrdersSearch): void => {
 		void navigate({ search: (prev) => ({ ...prev, ...next }), replace: true })
 	}
 
-	const act = async (order: Order, action: OrderAction): Promise<void> => {
-		await storeOrdersApi.act(order.id, action)
-		await queryClient.invalidateQueries({ queryKey: ['store-orders'] })
-		showSuccessNotification(`Pedido ${order.number} atualizado.`)
+	const countFor = (tab: OrdersTab): number => {
+		return filterByTab(items, tab).length
 	}
 
-	const description = orders.data
-		? `${openCount} ${openCount === 1 ? 'pedido pede' : 'pedidos pedem'} sua atenção nesta página. A lista se atualiza sozinha; última vez às ${formatTime(new Date(orders.dataUpdatedAt).toISOString())}.`
-		: 'Os pedidos mais recentes primeiro. A lista se atualiza sozinha.'
-
 	return (
-		<div className={block}>
+		<>
 			<PageHeaderComponent
 				title="Pedidos"
-				description={description}
+				description={
+					updatedAt
+						? `A lista se atualiza sozinha a cada 30 segundos. Última vez às ${updatedAt}.`
+						: 'Os pedidos mais recentes primeiro. A lista se atualiza sozinha.'
+				}
 				actions={
 					<Button variant="default" loading={orders.isFetching} onClick={() => void orders.refetch()}>
 						Atualizar agora
@@ -69,88 +87,67 @@ const OrdersPage = (_props: OrdersPageProps): JSX.Element => {
 				}
 			/>
 
+			<div className={`${block}__toolbar`}>
+				<Tabs
+					className={`${block}__tabs`}
+					value={aba}
+					onChange={(value) => updateSearch({ aba: isOrdersTab(value) ? value : OrdersTab.ALL })}
+				>
+					<Tabs.List>
+						{TABS.map((tab) => (
+							<Tabs.Tab key={tab} value={tab}>
+								{ORDERS_TAB_LABELS[tab]}
+								{tab !== OrdersTab.ALL && countFor(tab) > 0 && (
+									<span className={`${block}__count`}>{countFor(tab)}</span>
+								)}
+							</Tabs.Tab>
+						))}
+					</Tabs.List>
+				</Tabs>
+				<TextInput
+					className={`${block}__search`}
+					aria-label="Buscar pedido"
+					placeholder="Buscar por número ou cliente"
+					leftSection={<IconComponent name="search" size={16} />}
+					value={search}
+					onChange={(event) => setSearch(event.currentTarget.value)}
+				/>
+			</div>
+
 			<QueryStateComponent
 				isLoading={orders.isLoading}
 				error={orders.error}
-				isEmpty={items.length === 0}
-				emptyTitle="Nenhum pedido ainda"
-				emptyDescription="Quando um cliente finalizar uma compra na sua página, o pedido aparece aqui."
+				isEmpty={visible.length === 0}
+				emptyTitle={items.length === 0 ? 'Nenhum pedido ainda' : 'Nenhum pedido aqui'}
+				emptyDescription={
+					items.length === 0
+						? 'Quando um cliente finalizar uma compra na sua página, o pedido aparece aqui.'
+						: 'Troque de aba ou limpe a busca para ver os outros pedidos desta página.'
+				}
 				skeletonRows={8}
 				onRetry={() => void orders.refetch()}
 			>
-				<div className={`${block}__table_wrapper`}>
-					<table className={`${block}__table`}>
-						<thead>
-							<tr>
-								<th className={`${block}__head`}>Número</th>
-								<th className={`${block}__head`}>Feito em</th>
-								<th className={`${block}__head`}>Cliente</th>
-								<th className={`${block}__head`}>Modalidade</th>
-								<th className={`${block}__head ${block}__head--number`}>Total</th>
-								<th className={`${block}__head`}>Situação</th>
-								<th className={`${block}__head`}>
-									<span className="visually-hidden">Abrir</span>
-								</th>
-							</tr>
-						</thead>
-						<tbody>
-							{items.map((order) => {
-								const status = getOrderStatusPresentation(order.status, order.fulfillment, Viewer.STORE)
-								const isOpen = isOrderOpen(order.status)
-
-								return (
-									<tr
-										key={order.id}
-										className={`${block}__item ${isOpen ? '' : `${block}__item--closed`}`}
-									>
-										<td className={`${block}__number num`}>{order.number}</td>
-										<td className={`${block}__date figure_mono`}>
-											{formatDateTime(order.createdAt)}
-										</td>
-										<td>{order.customer.name}</td>
-										<td className={`${block}__text`}>{FULFILLMENT_LABELS[order.fulfillment]}</td>
-										<td className={`${block}__total num`}>{formatMoney(order.totalCents)}</td>
-										<td>
-											<StatusBadgeComponent label={status.label} tone={status.tone} />
-										</td>
-										<td>
-											<Group justify="flex-end">
-												<Button
-													size="xs"
-													variant={isOpen ? 'filled' : 'default'}
-													onClick={() => updateSearch({ pedido: order.id })}
-													aria-label={`Abrir pedido ${order.number}`}
-												>
-													{isOpen ? 'Atender' : 'Ver'}
-												</Button>
-											</Group>
-										</td>
-									</tr>
-								)
-							})}
-						</tbody>
-					</table>
-				</div>
-
-				{totalPages > 1 && (
-					<Pagination
-						mt="md"
-						total={totalPages}
-						value={page}
-						onChange={(nextPage) => updateSearch({ page: nextPage, pedido: undefined })}
-					/>
-				)}
+				<CardComponent padding="none">
+					<OrderTableComponent orders={visible} />
+				</CardComponent>
 			</QueryStateComponent>
 
-			<OrderDetailComponent order={selected} onAct={act} onClose={() => updateSearch({ pedido: undefined })} />
-		</div>
+			{totalPages > 1 && (
+				<Pagination
+					className={`${block}__pagination`}
+					total={totalPages}
+					value={page}
+					onChange={(nextPage) => updateSearch({ page: nextPage })}
+				/>
+			)}
+		</>
 	)
 }
 
 export const Route = createFileRoute('/painel/_app/pedidos/')({
 	validateSearch: (search: Record<string, unknown>): OrdersSearch => ({
 		page: Number(search.page) > 1 ? Number(search.page) : undefined,
-		pedido: typeof search.pedido === 'string' ? search.pedido : undefined,
+		aba: isOrdersTab(search.aba) && search.aba !== OrdersTab.ALL ? search.aba : undefined,
 	}),
 	component: OrdersPage,
 })

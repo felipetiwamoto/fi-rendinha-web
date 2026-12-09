@@ -1,0 +1,75 @@
+.option_card_component {
+	display: flex;
+	align-items: flex-start;
+	gap: 14px;
+	width: 100%;
+	padding: var(--space-md);
+	font: inherit;
+	color: var(--text);
+	text-align: left;
+	background: var(--surface);
+	border: var(--rule-hair) solid var(--line-strong);
+	border-radius: 12px;
+	cursor: pointer;
+	transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.option_card_component:hover:not(:disabled) {
+	background: var(--surface-2);
+}
+
+.option_card_component:disabled {
+	color: var(--faint);
+	cursor: not-allowed;
+}
+
+.option_card_component--compact {
+	padding: 12px 14px;
+}
+
+.option_card_component--selected,
+.option_card_component--selected:hover:not(:disabled) {
+	background: var(--accent-soft);
+	border-color: var(--accent-edge);
+	box-shadow: inset 0 0 0 1px var(--accent-edge);
+}
+
+.option_card_component__radio {
+	flex: none;
+	width: 20px;
+	height: 20px;
+	margin-top: 1px;
+	border-radius: 50%;
+	border: 2px solid var(--line-strong);
+	background: var(--surface);
+}
+
+.option_card_component--selected .option_card_component__radio {
+	border-color: var(--accent-edge);
+	background: var(--accent-edge);
+	box-shadow: inset 0 0 0 4px var(--surface);
+}
+
+.option_card_component__content {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.option_card_component__title {
+	font-weight: 500;
+}
+
+.option_card_component__description {
+	font-size: 13px;
+	color: var(--muted);
+}
+
+.option_card_component__aside {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 2px;
+}

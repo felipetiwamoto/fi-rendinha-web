@@ -1,10 +1,11 @@
-import { Button, Group } from '@mantine/core'
+import { Group } from '@mantine/core'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import type { JSX } from 'react'
 import { queryKeys } from '../../../../api/query-keys.ts'
 import { customerAppointmentsApi } from '../../../../api/services/index.ts'
 import { isServicesFeatureEnabled } from '../../../../api/stores/index.ts'
+import { BackLinkComponent } from '../../../../components/ui/back-link/index.tsx'
 import { QueryStateComponent } from '../../../../components/ui/query-state/index.tsx'
 import { StatusActionsComponent } from '../../../../components/ui/status-actions/index.tsx'
 import { StatusBadgeComponent } from '../../../../components/ui/status-badge/index.tsx'
@@ -47,14 +48,7 @@ const CustomerAppointmentPage = (_props: CustomerAppointmentPageProps): JSX.Elem
 
 	return (
 		<div className={block}>
-			<Button
-				renderRoot={(props) => <Link {...props} to="/conta/agendamentos" />}
-				variant="subtle"
-				size="compact-sm"
-				mb="md"
-			>
-				Todos os agendamentos
-			</Button>
+			<BackLinkComponent to="/conta/agendamentos" label="Meus agendamentos" />
 			<QueryStateComponent
 				isLoading={appointment.isLoading}
 				error={appointment.error}

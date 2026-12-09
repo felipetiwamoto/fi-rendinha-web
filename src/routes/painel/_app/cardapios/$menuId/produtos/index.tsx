@@ -1,10 +1,11 @@
-import { Anchor, Button } from '@mantine/core'
+import { Button } from '@mantine/core'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, createFileRoute } from '@tanstack/react-router'
 import type { JSX } from 'react'
 import { categoriesApi, menusApi, productsApi } from '../../../../../../api/catalog/index.ts'
 import type { Menu } from '../../../../../../api/catalog/types.ts'
 import { queryKeys } from '../../../../../../api/query-keys.ts'
+import { BackLinkComponent } from '../../../../../../components/ui/back-link/index.tsx'
 import { PageHeaderComponent } from '../../../../../../components/ui/page-header/index.tsx'
 import { QueryStateComponent } from '../../../../../../components/ui/query-state/index.tsx'
 import { showErrorNotification } from '../../../../../../utils/notifications/index.ts'
@@ -47,14 +48,8 @@ const MenuProductsPage = (_props: MenuProductsPageProps): JSX.Element => {
 	const busy = addProducts.isPending || removeProducts.isPending
 
 	return (
-		<div className={block}>
-			<Anchor
-				className={`${block}__back`}
-				size="sm"
-				renderRoot={(props) => <Link to="/painel/cardapios" {...props} />}
-			>
-				Voltar para cardápios
-			</Anchor>
+		<>
+			<BackLinkComponent to="/painel/cardapios" label="Cardápios" />
 
 			<PageHeaderComponent
 				title={menu.data ? `Produtos de ${menu.data.name}` : 'Produtos do cardápio'}
@@ -109,7 +104,7 @@ const MenuProductsPage = (_props: MenuProductsPageProps): JSX.Element => {
 					/>
 				</div>
 			</QueryStateComponent>
-		</div>
+		</>
 	)
 }
 

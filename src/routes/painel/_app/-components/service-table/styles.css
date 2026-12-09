@@ -1,0 +1,36 @@
+.service_table_component__name {
+	display: block;
+	font-weight: 500;
+}
+
+.service_table_component__description {
+	display: block;
+	max-width: 320px;
+	overflow: hidden;
+	font-size: 13px;
+	color: var(--muted);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.service_table_component__duration {
+	font-family: var(--font-mono);
+	color: var(--text-2);
+	white-space: nowrap;
+}
+
+.service_table_component__head--number,
+.service_table_component__price {
+	text-align: right;
+}
+
+.service_table_component__price {
+	font-family: var(--font-mono);
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.service_table_component__actions {
+	text-align: right;
+	white-space: nowrap;
+}

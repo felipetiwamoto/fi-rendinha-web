@@ -6,10 +6,11 @@ import { queryKeys } from '../../../api/query-keys.ts'
 import { PageHeaderComponent } from '../../../components/ui/page-header/index.tsx'
 import { QueryStateComponent } from '../../../components/ui/query-state/index.tsx'
 import { StatusBadgeComponent } from '../../../components/ui/status-badge/index.tsx'
+import { StoreMarkComponent } from '../../../components/ui/store-mark/index.tsx'
 import { formatMoney } from '../../../domain/money/index.ts'
 import { Viewer } from '../../../domain/order-status/enums.ts'
 import { FULFILLMENT_LABELS, getOrderStatusPresentation } from '../../../domain/order-status/index.ts'
-import { formatDateTime } from '../../../utils/format/index.ts'
+import { formatItemsSummary, formatRelativeDay } from '../../../utils/format/index.ts'
 import './styles.css'
 import type { CustomerOrdersPageProps } from './types.ts'
 
@@ -28,7 +29,7 @@ const CustomerOrdersPage = (_props: CustomerOrdersPageProps): JSX.Element => {
 	const items = orders.data ?? []
 
 	return (
-		<div className={block}>
+		<>
 			<PageHeaderComponent title="Meus pedidos" description="Do mais recente para o mais antigo." />
 			<QueryStateComponent
 				isLoading={orders.isLoading}
@@ -41,31 +42,37 @@ const CustomerOrdersPage = (_props: CustomerOrdersPageProps): JSX.Element => {
 				<ul className={`${block}__list`}>
 					{items.map((order) => {
 						const status = getOrderStatusPresentation(order.status, order.fulfillment, Viewer.CUSTOMER)
+
 						return (
-							<li key={order.id} className={`${block}__item`}>
+							<li key={order.id}>
 								<Link
 									className={`${block}__link`}
 									to="/conta/pedidos/$orderId"
 									params={{ orderId: order.id }}
 								>
-									<span className={`${block}__header`}>
-										<span className={`${block}__title`}>
-											Pedido <span className="num">{order.number}</span>, {order.storeName}
+									<StoreMarkComponent name={order.storeName} size="md" />
+									<span className={`${block}__content`}>
+										<span className={`${block}__heading`}>
+											<span className={`${block}__title`}>{order.storeName}</span>
+											<span className={`${block}__number`}>#{order.number}</span>
 										</span>
-										<span className={`${block}__total num`}>{formatMoney(order.totalCents)}</span>
+										<span className={`${block}__items`}>{formatItemsSummary(order.items)}</span>
+										<span className={`${block}__meta`}>
+											{formatRelativeDay(order.createdAt)},{' '}
+											{FULFILLMENT_LABELS[order.fulfillment]}
+										</span>
 									</span>
-									<span className={`${block}__meta`}>
-										<span className="figure_mono">{formatDateTime(order.createdAt)}</span>
-										<span>{FULFILLMENT_LABELS[order.fulfillment]}</span>
+									<span className={`${block}__aside`}>
+										<span className={`${block}__total`}>{formatMoney(order.totalCents)}</span>
+										<StatusBadgeComponent label={status.label} tone={status.tone} />
 									</span>
-									<StatusBadgeComponent label={status.label} tone={status.tone} />
 								</Link>
 							</li>
 						)
 					})}
 				</ul>
 			</QueryStateComponent>
-		</div>
+		</>
 	)
 }
 

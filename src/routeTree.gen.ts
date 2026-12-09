@@ -13,7 +13,6 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CustomerAuthRouteRouteImport } from './routes/_customer-auth/route'
 import { Route as ContaRouteRouteImport } from './routes/conta/route'
 import { Route as LojaStoreRouteRouteImport } from './routes/loja/_store/route'
-import { Route as PainelIndexRouteImport } from './routes/painel/index'
 import { Route as PainelAppRouteRouteImport } from './routes/painel/_app/route'
 import { Route as PainelStoreAuthRouteRouteImport } from './routes/painel/_store-auth/route'
 import { Route as CustomerAuthCadastroIndexRouteImport } from './routes/_customer-auth/cadastro/index'
@@ -22,6 +21,7 @@ import { Route as CustomerAuthRecuperarSenhaIndexRouteImport } from './routes/_c
 import { Route as ContaAgendamentosIndexRouteImport } from './routes/conta/agendamentos/index'
 import { Route as ContaDadosIndexRouteImport } from './routes/conta/dados/index'
 import { Route as ContaPedidosIndexRouteImport } from './routes/conta/pedidos/index'
+import { Route as PainelAppIndexRouteImport } from './routes/painel/_app/index'
 import { Route as ContaAgendamentosAppointmentIdIndexRouteImport } from './routes/conta/agendamentos/$appointmentId/index'
 import { Route as ContaPedidosOrderIdIndexRouteImport } from './routes/conta/pedidos/$orderId/index'
 import { Route as PainelAppAgendamentosIndexRouteImport } from './routes/painel/_app/agendamentos/index'
@@ -29,6 +29,7 @@ import { Route as PainelAppAtendimentoIndexRouteImport } from './routes/painel/_
 import { Route as PainelAppCardapiosIndexRouteImport } from './routes/painel/_app/cardapios/index'
 import { Route as PainelAppCategoriasIndexRouteImport } from './routes/painel/_app/categorias/index'
 import { Route as PainelAppHorariosIndexRouteImport } from './routes/painel/_app/horarios/index'
+import { Route as PainelAppLinkIndexRouteImport } from './routes/painel/_app/link/index'
 import { Route as PainelAppLojaIndexRouteImport } from './routes/painel/_app/loja/index'
 import { Route as PainelAppPedidosIndexRouteImport } from './routes/painel/_app/pedidos/index'
 import { Route as PainelAppProdutosIndexRouteImport } from './routes/painel/_app/produtos/index'
@@ -42,6 +43,7 @@ import { Route as LojaStoreCarrinhoSlugIndexRouteImport } from './routes/loja/_s
 import { Route as LojaStoreFinalizarSlugIndexRouteImport } from './routes/loja/_store/finalizar/$slug/index'
 import { Route as LojaStoreServicosSlugIndexRouteImport } from './routes/loja/_store/servicos/$slug/index'
 import { Route as PainelAppCardapiosPaginaIndexRouteImport } from './routes/painel/_app/cardapios/pagina/index'
+import { Route as PainelAppPedidosOrderIdIndexRouteImport } from './routes/painel/_app/pedidos/$orderId/index'
 import { Route as PainelAppServicosAgendaIndexRouteImport } from './routes/painel/_app/servicos/agenda/index'
 import { Route as PainelAppServicosPaginaIndexRouteImport } from './routes/painel/_app/servicos/pagina/index'
 import { Route as PainelAppCardapiosMenuIdProdutosIndexRouteImport } from './routes/painel/_app/cardapios/$menuId/produtos/index'
@@ -63,11 +65,6 @@ const ContaRouteRoute = ContaRouteRouteImport.update({
 const LojaStoreRouteRoute = LojaStoreRouteRouteImport.update({
   id: '/loja/_store',
   path: '/loja',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PainelIndexRoute = PainelIndexRouteImport.update({
-  id: '/painel/',
-  path: '/painel/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PainelAppRouteRoute = PainelAppRouteRouteImport.update({
@@ -112,6 +109,11 @@ const ContaPedidosIndexRoute = ContaPedidosIndexRouteImport.update({
   path: '/pedidos/',
   getParentRoute: () => ContaRouteRoute,
 } as any)
+const PainelAppIndexRoute = PainelAppIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PainelAppRouteRoute,
+} as any)
 const ContaAgendamentosAppointmentIdIndexRoute =
   ContaAgendamentosAppointmentIdIndexRouteImport.update({
     id: '/agendamentos/$appointmentId/',
@@ -150,6 +152,11 @@ const PainelAppCategoriasIndexRoute =
 const PainelAppHorariosIndexRoute = PainelAppHorariosIndexRouteImport.update({
   id: '/horarios/',
   path: '/horarios/',
+  getParentRoute: () => PainelAppRouteRoute,
+} as any)
+const PainelAppLinkIndexRoute = PainelAppLinkIndexRouteImport.update({
+  id: '/link/',
+  path: '/link/',
   getParentRoute: () => PainelAppRouteRoute,
 } as any)
 const PainelAppLojaIndexRoute = PainelAppLojaIndexRouteImport.update({
@@ -225,6 +232,12 @@ const PainelAppCardapiosPaginaIndexRoute =
     path: '/cardapios/pagina/',
     getParentRoute: () => PainelAppRouteRoute,
   } as any)
+const PainelAppPedidosOrderIdIndexRoute =
+  PainelAppPedidosOrderIdIndexRouteImport.update({
+    id: '/pedidos/$orderId/',
+    path: '/pedidos/$orderId/',
+    getParentRoute: () => PainelAppRouteRoute,
+  } as any)
 const PainelAppServicosAgendaIndexRoute =
   PainelAppServicosAgendaIndexRouteImport.update({
     id: '/servicos/agenda/',
@@ -249,13 +262,13 @@ export interface FileRoutesByFullPath {
   '/conta': typeof ContaRouteRouteWithChildren
   '/loja': typeof LojaStoreRouteRouteWithChildren
   '/painel': typeof PainelStoreAuthRouteRouteWithChildren
-  '/painel/': typeof PainelIndexRoute
   '/cadastro/': typeof CustomerAuthCadastroIndexRoute
   '/entrar/': typeof CustomerAuthEntrarIndexRoute
   '/recuperar-senha/': typeof CustomerAuthRecuperarSenhaIndexRoute
   '/conta/agendamentos/': typeof ContaAgendamentosIndexRoute
   '/conta/dados/': typeof ContaDadosIndexRoute
   '/conta/pedidos/': typeof ContaPedidosIndexRoute
+  '/painel/': typeof PainelAppIndexRoute
   '/conta/agendamentos/$appointmentId/': typeof ContaAgendamentosAppointmentIdIndexRoute
   '/conta/pedidos/$orderId/': typeof ContaPedidosOrderIdIndexRoute
   '/painel/agendamentos/': typeof PainelAppAgendamentosIndexRoute
@@ -263,6 +276,7 @@ export interface FileRoutesByFullPath {
   '/painel/cardapios/': typeof PainelAppCardapiosIndexRoute
   '/painel/categorias/': typeof PainelAppCategoriasIndexRoute
   '/painel/horarios/': typeof PainelAppHorariosIndexRoute
+  '/painel/link/': typeof PainelAppLinkIndexRoute
   '/painel/loja/': typeof PainelAppLojaIndexRoute
   '/painel/pedidos/': typeof PainelAppPedidosIndexRoute
   '/painel/produtos/': typeof PainelAppProdutosIndexRoute
@@ -276,6 +290,7 @@ export interface FileRoutesByFullPath {
   '/loja/finalizar/$slug/': typeof LojaStoreFinalizarSlugIndexRoute
   '/loja/servicos/$slug/': typeof LojaStoreServicosSlugIndexRoute
   '/painel/cardapios/pagina/': typeof PainelAppCardapiosPaginaIndexRoute
+  '/painel/pedidos/$orderId/': typeof PainelAppPedidosOrderIdIndexRoute
   '/painel/servicos/agenda/': typeof PainelAppServicosAgendaIndexRoute
   '/painel/servicos/pagina/': typeof PainelAppServicosPaginaIndexRoute
   '/painel/cardapios/$menuId/produtos/': typeof PainelAppCardapiosMenuIdProdutosIndexRoute
@@ -284,7 +299,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/conta': typeof ContaRouteRouteWithChildren
   '/loja': typeof LojaStoreRouteRouteWithChildren
-  '/painel': typeof PainelIndexRoute
+  '/painel': typeof PainelAppIndexRoute
   '/cadastro': typeof CustomerAuthCadastroIndexRoute
   '/entrar': typeof CustomerAuthEntrarIndexRoute
   '/recuperar-senha': typeof CustomerAuthRecuperarSenhaIndexRoute
@@ -298,6 +313,7 @@ export interface FileRoutesByTo {
   '/painel/cardapios': typeof PainelAppCardapiosIndexRoute
   '/painel/categorias': typeof PainelAppCategoriasIndexRoute
   '/painel/horarios': typeof PainelAppHorariosIndexRoute
+  '/painel/link': typeof PainelAppLinkIndexRoute
   '/painel/loja': typeof PainelAppLojaIndexRoute
   '/painel/pedidos': typeof PainelAppPedidosIndexRoute
   '/painel/produtos': typeof PainelAppProdutosIndexRoute
@@ -311,6 +327,7 @@ export interface FileRoutesByTo {
   '/loja/finalizar/$slug': typeof LojaStoreFinalizarSlugIndexRoute
   '/loja/servicos/$slug': typeof LojaStoreServicosSlugIndexRoute
   '/painel/cardapios/pagina': typeof PainelAppCardapiosPaginaIndexRoute
+  '/painel/pedidos/$orderId': typeof PainelAppPedidosOrderIdIndexRoute
   '/painel/servicos/agenda': typeof PainelAppServicosAgendaIndexRoute
   '/painel/servicos/pagina': typeof PainelAppServicosPaginaIndexRoute
   '/painel/cardapios/$menuId/produtos': typeof PainelAppCardapiosMenuIdProdutosIndexRoute
@@ -323,13 +340,13 @@ export interface FileRoutesById {
   '/loja/_store': typeof LojaStoreRouteRouteWithChildren
   '/painel/_app': typeof PainelAppRouteRouteWithChildren
   '/painel/_store-auth': typeof PainelStoreAuthRouteRouteWithChildren
-  '/painel/': typeof PainelIndexRoute
   '/_customer-auth/cadastro/': typeof CustomerAuthCadastroIndexRoute
   '/_customer-auth/entrar/': typeof CustomerAuthEntrarIndexRoute
   '/_customer-auth/recuperar-senha/': typeof CustomerAuthRecuperarSenhaIndexRoute
   '/conta/agendamentos/': typeof ContaAgendamentosIndexRoute
   '/conta/dados/': typeof ContaDadosIndexRoute
   '/conta/pedidos/': typeof ContaPedidosIndexRoute
+  '/painel/_app/': typeof PainelAppIndexRoute
   '/conta/agendamentos/$appointmentId/': typeof ContaAgendamentosAppointmentIdIndexRoute
   '/conta/pedidos/$orderId/': typeof ContaPedidosOrderIdIndexRoute
   '/painel/_app/agendamentos/': typeof PainelAppAgendamentosIndexRoute
@@ -337,6 +354,7 @@ export interface FileRoutesById {
   '/painel/_app/cardapios/': typeof PainelAppCardapiosIndexRoute
   '/painel/_app/categorias/': typeof PainelAppCategoriasIndexRoute
   '/painel/_app/horarios/': typeof PainelAppHorariosIndexRoute
+  '/painel/_app/link/': typeof PainelAppLinkIndexRoute
   '/painel/_app/loja/': typeof PainelAppLojaIndexRoute
   '/painel/_app/pedidos/': typeof PainelAppPedidosIndexRoute
   '/painel/_app/produtos/': typeof PainelAppProdutosIndexRoute
@@ -350,6 +368,7 @@ export interface FileRoutesById {
   '/loja/_store/finalizar/$slug/': typeof LojaStoreFinalizarSlugIndexRoute
   '/loja/_store/servicos/$slug/': typeof LojaStoreServicosSlugIndexRoute
   '/painel/_app/cardapios/pagina/': typeof PainelAppCardapiosPaginaIndexRoute
+  '/painel/_app/pedidos/$orderId/': typeof PainelAppPedidosOrderIdIndexRoute
   '/painel/_app/servicos/agenda/': typeof PainelAppServicosAgendaIndexRoute
   '/painel/_app/servicos/pagina/': typeof PainelAppServicosPaginaIndexRoute
   '/painel/_app/cardapios/$menuId/produtos/': typeof PainelAppCardapiosMenuIdProdutosIndexRoute
@@ -361,13 +380,13 @@ export interface FileRouteTypes {
     | '/conta'
     | '/loja'
     | '/painel'
-    | '/painel/'
     | '/cadastro/'
     | '/entrar/'
     | '/recuperar-senha/'
     | '/conta/agendamentos/'
     | '/conta/dados/'
     | '/conta/pedidos/'
+    | '/painel/'
     | '/conta/agendamentos/$appointmentId/'
     | '/conta/pedidos/$orderId/'
     | '/painel/agendamentos/'
@@ -375,6 +394,7 @@ export interface FileRouteTypes {
     | '/painel/cardapios/'
     | '/painel/categorias/'
     | '/painel/horarios/'
+    | '/painel/link/'
     | '/painel/loja/'
     | '/painel/pedidos/'
     | '/painel/produtos/'
@@ -388,6 +408,7 @@ export interface FileRouteTypes {
     | '/loja/finalizar/$slug/'
     | '/loja/servicos/$slug/'
     | '/painel/cardapios/pagina/'
+    | '/painel/pedidos/$orderId/'
     | '/painel/servicos/agenda/'
     | '/painel/servicos/pagina/'
     | '/painel/cardapios/$menuId/produtos/'
@@ -410,6 +431,7 @@ export interface FileRouteTypes {
     | '/painel/cardapios'
     | '/painel/categorias'
     | '/painel/horarios'
+    | '/painel/link'
     | '/painel/loja'
     | '/painel/pedidos'
     | '/painel/produtos'
@@ -423,6 +445,7 @@ export interface FileRouteTypes {
     | '/loja/finalizar/$slug'
     | '/loja/servicos/$slug'
     | '/painel/cardapios/pagina'
+    | '/painel/pedidos/$orderId'
     | '/painel/servicos/agenda'
     | '/painel/servicos/pagina'
     | '/painel/cardapios/$menuId/produtos'
@@ -434,13 +457,13 @@ export interface FileRouteTypes {
     | '/loja/_store'
     | '/painel/_app'
     | '/painel/_store-auth'
-    | '/painel/'
     | '/_customer-auth/cadastro/'
     | '/_customer-auth/entrar/'
     | '/_customer-auth/recuperar-senha/'
     | '/conta/agendamentos/'
     | '/conta/dados/'
     | '/conta/pedidos/'
+    | '/painel/_app/'
     | '/conta/agendamentos/$appointmentId/'
     | '/conta/pedidos/$orderId/'
     | '/painel/_app/agendamentos/'
@@ -448,6 +471,7 @@ export interface FileRouteTypes {
     | '/painel/_app/cardapios/'
     | '/painel/_app/categorias/'
     | '/painel/_app/horarios/'
+    | '/painel/_app/link/'
     | '/painel/_app/loja/'
     | '/painel/_app/pedidos/'
     | '/painel/_app/produtos/'
@@ -461,6 +485,7 @@ export interface FileRouteTypes {
     | '/loja/_store/finalizar/$slug/'
     | '/loja/_store/servicos/$slug/'
     | '/painel/_app/cardapios/pagina/'
+    | '/painel/_app/pedidos/$orderId/'
     | '/painel/_app/servicos/agenda/'
     | '/painel/_app/servicos/pagina/'
     | '/painel/_app/cardapios/$menuId/produtos/'
@@ -473,7 +498,6 @@ export interface RootRouteChildren {
   LojaStoreRouteRoute: typeof LojaStoreRouteRouteWithChildren
   PainelAppRouteRoute: typeof PainelAppRouteRouteWithChildren
   PainelStoreAuthRouteRoute: typeof PainelStoreAuthRouteRouteWithChildren
-  PainelIndexRoute: typeof PainelIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -504,13 +528,6 @@ declare module '@tanstack/react-router' {
       path: '/loja'
       fullPath: '/loja'
       preLoaderRoute: typeof LojaStoreRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/painel/': {
-      id: '/painel/'
-      path: '/painel'
-      fullPath: '/painel/'
-      preLoaderRoute: typeof PainelIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/painel/_app': {
@@ -569,6 +586,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContaPedidosIndexRouteImport
       parentRoute: typeof ContaRouteRoute
     }
+    '/painel/_app/': {
+      id: '/painel/_app/'
+      path: '/'
+      fullPath: '/painel/'
+      preLoaderRoute: typeof PainelAppIndexRouteImport
+      parentRoute: typeof PainelAppRouteRoute
+    }
     '/conta/agendamentos/$appointmentId/': {
       id: '/conta/agendamentos/$appointmentId/'
       path: '/agendamentos/$appointmentId'
@@ -616,6 +640,13 @@ declare module '@tanstack/react-router' {
       path: '/horarios'
       fullPath: '/painel/horarios/'
       preLoaderRoute: typeof PainelAppHorariosIndexRouteImport
+      parentRoute: typeof PainelAppRouteRoute
+    }
+    '/painel/_app/link/': {
+      id: '/painel/_app/link/'
+      path: '/link'
+      fullPath: '/painel/link/'
+      preLoaderRoute: typeof PainelAppLinkIndexRouteImport
       parentRoute: typeof PainelAppRouteRoute
     }
     '/painel/_app/loja/': {
@@ -709,6 +740,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PainelAppCardapiosPaginaIndexRouteImport
       parentRoute: typeof PainelAppRouteRoute
     }
+    '/painel/_app/pedidos/$orderId/': {
+      id: '/painel/_app/pedidos/$orderId/'
+      path: '/pedidos/$orderId'
+      fullPath: '/painel/pedidos/$orderId/'
+      preLoaderRoute: typeof PainelAppPedidosOrderIdIndexRouteImport
+      parentRoute: typeof PainelAppRouteRoute
+    }
     '/painel/_app/servicos/agenda/': {
       id: '/painel/_app/servicos/agenda/'
       path: '/servicos/agenda'
@@ -788,34 +826,40 @@ const LojaStoreRouteRouteWithChildren = LojaStoreRouteRoute._addFileChildren(
 )
 
 interface PainelAppRouteRouteChildren {
+  PainelAppIndexRoute: typeof PainelAppIndexRoute
   PainelAppAgendamentosIndexRoute: typeof PainelAppAgendamentosIndexRoute
   PainelAppAtendimentoIndexRoute: typeof PainelAppAtendimentoIndexRoute
   PainelAppCardapiosIndexRoute: typeof PainelAppCardapiosIndexRoute
   PainelAppCategoriasIndexRoute: typeof PainelAppCategoriasIndexRoute
   PainelAppHorariosIndexRoute: typeof PainelAppHorariosIndexRoute
+  PainelAppLinkIndexRoute: typeof PainelAppLinkIndexRoute
   PainelAppLojaIndexRoute: typeof PainelAppLojaIndexRoute
   PainelAppPedidosIndexRoute: typeof PainelAppPedidosIndexRoute
   PainelAppProdutosIndexRoute: typeof PainelAppProdutosIndexRoute
   PainelAppServicosIndexRoute: typeof PainelAppServicosIndexRoute
   PainelAppTagsIndexRoute: typeof PainelAppTagsIndexRoute
   PainelAppCardapiosPaginaIndexRoute: typeof PainelAppCardapiosPaginaIndexRoute
+  PainelAppPedidosOrderIdIndexRoute: typeof PainelAppPedidosOrderIdIndexRoute
   PainelAppServicosAgendaIndexRoute: typeof PainelAppServicosAgendaIndexRoute
   PainelAppServicosPaginaIndexRoute: typeof PainelAppServicosPaginaIndexRoute
   PainelAppCardapiosMenuIdProdutosIndexRoute: typeof PainelAppCardapiosMenuIdProdutosIndexRoute
 }
 
 const PainelAppRouteRouteChildren: PainelAppRouteRouteChildren = {
+  PainelAppIndexRoute: PainelAppIndexRoute,
   PainelAppAgendamentosIndexRoute: PainelAppAgendamentosIndexRoute,
   PainelAppAtendimentoIndexRoute: PainelAppAtendimentoIndexRoute,
   PainelAppCardapiosIndexRoute: PainelAppCardapiosIndexRoute,
   PainelAppCategoriasIndexRoute: PainelAppCategoriasIndexRoute,
   PainelAppHorariosIndexRoute: PainelAppHorariosIndexRoute,
+  PainelAppLinkIndexRoute: PainelAppLinkIndexRoute,
   PainelAppLojaIndexRoute: PainelAppLojaIndexRoute,
   PainelAppPedidosIndexRoute: PainelAppPedidosIndexRoute,
   PainelAppProdutosIndexRoute: PainelAppProdutosIndexRoute,
   PainelAppServicosIndexRoute: PainelAppServicosIndexRoute,
   PainelAppTagsIndexRoute: PainelAppTagsIndexRoute,
   PainelAppCardapiosPaginaIndexRoute: PainelAppCardapiosPaginaIndexRoute,
+  PainelAppPedidosOrderIdIndexRoute: PainelAppPedidosOrderIdIndexRoute,
   PainelAppServicosAgendaIndexRoute: PainelAppServicosAgendaIndexRoute,
   PainelAppServicosPaginaIndexRoute: PainelAppServicosPaginaIndexRoute,
   PainelAppCardapiosMenuIdProdutosIndexRoute:
@@ -849,7 +893,6 @@ const rootRouteChildren: RootRouteChildren = {
   LojaStoreRouteRoute: LojaStoreRouteRouteWithChildren,
   PainelAppRouteRoute: PainelAppRouteRouteWithChildren,
   PainelStoreAuthRouteRoute: PainelStoreAuthRouteRouteWithChildren,
-  PainelIndexRoute: PainelIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

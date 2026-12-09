@@ -10,7 +10,9 @@ import { createRoot } from 'react-dom/client'
 import { routeTree } from './routeTree.gen.ts'
 import { cssVariablesResolver, theme } from './theme/index.ts'
 
-const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false } } })
+const queryClient = new QueryClient({
+	defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false } },
+})
 
 const router = createRouter({
 	routeTree,
@@ -29,7 +31,7 @@ declare module '@tanstack/react-router' {
 
 createRoot(document.getElementById('root')!).render(
 	<StrictMode>
-		<MantineProvider theme={theme} cssVariablesResolver={cssVariablesResolver} forceColorScheme="light">
+		<MantineProvider theme={theme} cssVariablesResolver={cssVariablesResolver} defaultColorScheme="light">
 			<Notifications position="top-right" />
 			<QueryClientProvider client={queryClient}>
 				<RouterProvider router={router} />

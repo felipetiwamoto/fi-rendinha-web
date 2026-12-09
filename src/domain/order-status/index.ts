@@ -1,7 +1,13 @@
 import { getAvailableActions } from '../status-machine/index.ts'
 import type { StatusPresentation, StatusTransitions } from '../status-machine/types.ts'
 import { Fulfillment, OrderAction, OrderStatus, Viewer } from './enums.ts'
-import type { FulfillmentText, OrderActionPresentation, OrderActionText, OrderStatusText } from './types.ts'
+import type {
+	FulfillmentText,
+	OrderActionPresentation,
+	OrderActionText,
+	OrderProgress,
+	OrderStatusText,
+} from './types.ts'
 
 /**
  * Único lugar que define o fluxo do pedido. Telas, mock e (futuramente) a API leem daqui;
@@ -125,4 +131,36 @@ export const getOrderActions = (status: OrderStatus, viewer: Viewer): OrderActio
 /** Pedidos que ainda pedem alguma ação da loja; o resto é histórico. */
 export const isOrderOpen = (status: OrderStatus): boolean => {
 	return getOrderActions(status, Viewer.STORE).length > 0
+}
+
+const DELIVERED_STEP_LABELS: Record<Fulfillment, string> = {
+	[Fulfillment.PICKUP]: 'Retirado',
+	[Fulfillment.DELIVERY]: 'Entregue',
+	[Fulfillment.DINE_IN]: 'Servido',
+}
+
+const PROGRESS_INDEX: Record<OrderStatus, number> = {
+	[OrderStatus.AWAITING_APPROVAL]: 0,
+	[OrderStatus.REFUSED]: 0,
+	[OrderStatus.CANCELED_BY_CUSTOMER]: 0,
+	[OrderStatus.IN_PROGRESS]: 1,
+	[OrderStatus.CANCELED_BY_STORE]: 1,
+	[OrderStatus.PREPARED]: 2,
+	[OrderStatus.DELIVERED]: 3,
+	[OrderStatus.FINISHED]: 4,
+}
+
+const STOPPED_STATUSES: OrderStatus[] = [
+	OrderStatus.REFUSED,
+	OrderStatus.CANCELED_BY_CUSTOMER,
+	OrderStatus.CANCELED_BY_STORE,
+]
+
+/** Enviado, aceito, pronto, entregue e concluído: as etapas que o cliente acompanha. */
+export const getOrderProgress = (status: OrderStatus, fulfillment: Fulfillment): OrderProgress => {
+	return {
+		steps: ['Enviado', 'Aceito', 'Pronto', DELIVERED_STEP_LABELS[fulfillment], 'Concluído'],
+		current: PROGRESS_INDEX[status],
+		stopped: STOPPED_STATUSES.includes(status),
+	}
 }

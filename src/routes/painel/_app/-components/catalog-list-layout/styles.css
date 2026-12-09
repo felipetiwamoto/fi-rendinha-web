@@ -1,0 +1,26 @@
+.catalog_list_layout_component {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: var(--space-lg);
+}
+
+.catalog_list_layout_component__content {
+	display: flex;
+	flex: 999 1 480px;
+	flex-direction: column;
+	gap: var(--space-md);
+	min-width: 0;
+}
+
+.catalog_list_layout_component__aside {
+	flex: 1 1 300px;
+	min-width: 0;
+}
+
+@media (min-width: 60rem) {
+	.catalog_list_layout_component__aside {
+		position: sticky;
+		top: calc(var(--topbar-height, 64px) + var(--space-lg));
+	}
+}

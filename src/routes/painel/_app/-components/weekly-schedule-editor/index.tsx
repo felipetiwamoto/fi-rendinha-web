@@ -1,4 +1,4 @@
-import { ActionIcon, Button, TextInput } from '@mantine/core'
+import { ActionIcon, Button, Switch, TextInput } from '@mantine/core'
 import type { JSX } from 'react'
 import type { Weekday } from '../../../../../domain/opening-hours/enums.ts'
 import {
@@ -26,7 +26,7 @@ const suggestNextInterval = (intervals: TimeInterval[]): TimeInterval => {
 	return { start: `${pad(startHour)}:${pad(minutes)}`, end: `${pad(Math.min(startHour + 4, 23))}:${pad(minutes)}` }
 }
 
-/** Sete seções, uma por dia, cada uma com quantos intervalos a loja quiser. */
+/** Sete linhas, uma por dia: o interruptor abre ou fecha o dia, e cada dia tem quantos intervalos a loja quiser. */
 export const WeeklyScheduleEditorComponent = ({ value, onChange }: WeeklyScheduleEditorComponentProps): JSX.Element => {
 	const updateDay = (weekday: Weekday, intervals: TimeInterval[]): void => {
 		onChange({ ...value, [weekday]: intervals })
@@ -49,18 +49,17 @@ export const WeeklyScheduleEditorComponent = ({ value, onChange }: WeeklySchedul
 				return (
 					<section key={weekday} className={`${block}__day`} aria-label={dayLabel}>
 						<header className={`${block}__header`}>
+							<Switch
+								aria-label={`Abrir em ${dayLabel.toLowerCase()}`}
+								checked={intervals.length > 0}
+								onChange={(event) =>
+									updateDay(weekday, event.currentTarget.checked ? [DEFAULT_INTERVAL] : [])
+								}
+							/>
 							<h3 className={`${block}__title`}>{dayLabel}</h3>
-							<ActionIcon
-								variant="default"
-								size="lg"
-								aria-label={`Adicionar intervalo em ${dayLabel.toLowerCase()}`}
-								onClick={() => updateDay(weekday, [...intervals, suggestNextInterval(intervals)])}
-							>
-								+
-							</ActionIcon>
 						</header>
 
-						{intervals.length === 0 && <p className={`${block}__empty`}>Fechado neste dia</p>}
+						{intervals.length === 0 && <p className={`${block}__empty`}>Fechado</p>}
 
 						<ul className={`${block}__list`}>
 							{intervals.map((interval, index) => (
@@ -92,10 +91,11 @@ export const WeeklyScheduleEditorComponent = ({ value, onChange }: WeeklySchedul
 											})
 										}
 									/>
-									<Button
+									<ActionIcon
 										variant="subtle"
 										color="red"
-										size="xs"
+										size="lg"
+										aria-label={`Remover intervalo ${index + 1} de ${dayLabel.toLowerCase()}`}
 										onClick={() =>
 											updateDay(
 												weekday,
@@ -103,14 +103,25 @@ export const WeeklyScheduleEditorComponent = ({ value, onChange }: WeeklySchedul
 											)
 										}
 									>
-										Remover
-									</Button>
+										<span aria-hidden="true">×</span>
+									</ActionIcon>
 									{interval.start && interval.end && isOvernight(interval) && (
 										<p className={`${block}__hint`}>Termina no dia seguinte</p>
 									)}
 								</li>
 							))}
 						</ul>
+
+						{intervals.length > 0 && (
+							<Button
+								className={`${block}__add`}
+								variant="subtle"
+								size="sm"
+								onClick={() => updateDay(weekday, [...intervals, suggestNextInterval(intervals)])}
+							>
+								+ Intervalo
+							</Button>
+						)}
 
 						{error && (
 							<p className={`${block}__error`} role="alert">

@@ -1,0 +1,36 @@
+.store_status_banner_component {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-sm) var(--space-md);
+	padding: 14px 18px;
+	border-radius: var(--radius-card);
+	border: var(--rule-hair) solid var(--green-line);
+	background: var(--green-soft);
+}
+
+.store_status_banner_component--closed {
+	border-color: var(--red-line);
+	background: var(--red-soft);
+}
+
+.store_status_banner_component__dot {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--green);
+}
+
+.store_status_banner_component--closed .store_status_banner_component__dot {
+	background: var(--red);
+}
+
+.store_status_banner_component__title {
+	font-size: 15px;
+	font-weight: 500;
+}
+
+.store_status_banner_component__hint {
+	font-size: 14px;
+	color: var(--text-2);
+}

@@ -95,3 +95,88 @@ export const formatDeliveryAddress = (address: DeliveryAddress): string => {
 export const buildStoreUrl = (publicSlug: string): string => {
 	return `${window.location.origin}/loja/cardapio/${publicSlug}`
 }
+
+/** Link da página de serviços: mesmo endereço do cardápio, outra seção. */
+export const buildStoreServicesUrl = (publicSlug: string): string => {
+	return `${window.location.origin}/loja/servicos/${publicSlug}`
+}
+
+/** O link sem "https://", do jeito que aparece na tela. */
+export const formatStoreUrlForDisplay = (url: string): string => {
+	return url.replace(/^https?:\/\//, '')
+}
+
+const isSameDay = (dateA: Date, dateB: Date): boolean => {
+	return dateA.toDateString() === dateB.toDateString()
+}
+
+const dayMonthFormatter = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'short' })
+
+/** Hoje → "14:21"; outro dia → "8 de dez., 14:21". */
+export const formatHistoryTime = (isoDate: string): string => {
+	const date = new Date(isoDate)
+	if (isSameDay(date, new Date())) return formatTime(isoDate)
+
+	return `${dayMonthFormatter.format(date)}, ${formatTime(isoDate)}`
+}
+
+/** "Hoje, 14:32", "Ontem, 09:10" ou "2 de dez.". */
+export const formatRelativeDay = (isoDate: string): string => {
+	const date = new Date(isoDate)
+	const yesterday = new Date()
+	yesterday.setDate(yesterday.getDate() - 1)
+
+	if (isSameDay(date, new Date())) return `Hoje, ${formatTime(isoDate)}`
+	if (isSameDay(date, yesterday)) return `Ontem, ${formatTime(isoDate)}`
+
+	return dayMonthFormatter.format(date)
+}
+
+/** "há 2 min", "há 3 h" ou "8 de dez.". */
+export const formatTimeAgo = (isoDate: string): string => {
+	const minutes = Math.floor((Date.now() - new Date(isoDate).getTime()) / 60_000)
+
+	if (minutes < 1) return 'agora'
+	if (minutes < 60) return `há ${minutes} min`
+	if (minutes < 24 * 60) return `há ${Math.floor(minutes / 60)} h`
+
+	return dayMonthFormatter.format(new Date(isoDate))
+}
+
+const todayFormatter = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })
+
+/** "Terça, 8 de dezembro" */
+export const formatToday = (date: Date = new Date()): string => {
+	const text = todayFormatter.format(date).replace('-feira', '')
+	return text.charAt(0).toUpperCase() + text.slice(1)
+}
+
+/** "Bom dia", "Boa tarde" ou "Boa noite", pela hora do aparelho. */
+export const getGreeting = (date: Date = new Date()): string => {
+	const hour = date.getHours()
+	if (hour < 12) return 'Bom dia'
+	if (hour < 18) return 'Boa tarde'
+
+	return 'Boa noite'
+}
+
+/** "2× Pão de queijo, 1× Café com leite" */
+export const formatItemsSummary = (items: Array<{ name: string; quantity: number }>): string => {
+	return items.map((item) => `${item.quantity}× ${item.name}`).join(', ')
+}
+
+/** "1 item", "4 itens" */
+export const formatItemCount = (count: number): string => {
+	return count === 1 ? '1 item' : `${count} itens`
+}
+
+/** "Padaria do Bairro" → "PB": as duas primeiras palavras que não são "de", "da", "do"... */
+export const getInitials = (name: string): string => {
+	const words = name
+		.trim()
+		.split(/\s+/)
+		.filter((word) => word.length > 2)
+	const initials = words.slice(0, 2).map((word) => word.charAt(0))
+
+	return (initials.join('') || name.slice(0, 2)).toUpperCase()
+}

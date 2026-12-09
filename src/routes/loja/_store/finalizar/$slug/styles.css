@@ -23,12 +23,12 @@
 }
 
 .checkout_page__subtitle {
-	font-size: var(--text-lg);
+	font-size: 20px;
 	font-weight: 600;
 }
 
 .checkout_page__text {
-	color: var(--color-ink-2);
+	color: var(--text-2);
 }
 
 .checkout_page__summary {
@@ -37,8 +37,8 @@
 	display: grid;
 	gap: var(--space-md);
 	padding: var(--space-md);
-	background: var(--color-paper-2);
-	border: var(--rule-hair) solid var(--color-ink);
+	background: var(--surface);
+	border: var(--rule-hair) solid var(--line);
 	border-radius: var(--radius-card);
 }
 
@@ -64,7 +64,7 @@
 
 .checkout_page__hint {
 	font-size: var(--text-sm);
-	color: var(--color-muted);
+	color: var(--muted);
 }
 
 .checkout_page__blocked {

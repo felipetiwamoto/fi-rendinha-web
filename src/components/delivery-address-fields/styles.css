@@ -22,7 +22,7 @@
 .delivery_address_fields_component__message {
 	margin: 0;
 	font-size: var(--text-sm);
-	color: var(--color-muted);
+	color: var(--muted);
 }
 
 .delivery_address_fields_component__row {

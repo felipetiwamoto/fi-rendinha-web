@@ -11,7 +11,7 @@ const StoreLoginPage = (_props: StoreLoginPageProps): JSX.Element => {
 		<LoginFlowComponent
 			accountType={AccountType.STORE}
 			subtitle="Painel da sua loja: pedidos, cardápio e horários"
-			onSuccess={() => void navigate({ to: '/painel/pedidos' })}
+			onSuccess={() => void navigate({ to: '/painel' })}
 		/>
 	)
 }

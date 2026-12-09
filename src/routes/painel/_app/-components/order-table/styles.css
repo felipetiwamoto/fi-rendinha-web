@@ -1,0 +1,48 @@
+.order_table_component__number {
+	display: block;
+	font-family: var(--font-mono);
+	font-weight: 500;
+}
+
+.order_table_component__date {
+	display: block;
+	font-size: 13px;
+	color: var(--muted);
+	white-space: nowrap;
+}
+
+.order_table_component__customer {
+	font-weight: 500;
+}
+
+.order_table_component__items {
+	max-width: 260px;
+	overflow: hidden;
+	color: var(--text-2);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.order_table_component__text {
+	color: var(--text-2);
+	white-space: nowrap;
+}
+
+.order_table_component__head--number,
+.order_table_component__total {
+	text-align: right;
+}
+
+.order_table_component__total {
+	font-family: var(--font-mono);
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.order_table_component__actions {
+	text-align: right;
+}
+
+.order_table_component__item--closed {
+	color: var(--muted);
+}

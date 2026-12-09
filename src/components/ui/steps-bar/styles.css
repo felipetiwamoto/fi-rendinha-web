@@ -1,0 +1,50 @@
+.steps_bar_component {
+	display: grid;
+	grid-auto-columns: minmax(0, 1fr);
+	grid-auto-flow: column;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.steps_bar_component__item {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	min-width: 0;
+}
+
+/* a linha entre as etapas é a borda de cima do marcador */
+.steps_bar_component__marker {
+	height: 4px;
+	margin-right: 4px;
+	border-radius: 2px;
+	background: var(--surface-3);
+}
+
+.steps_bar_component__item--done .steps_bar_component__marker,
+.steps_bar_component__item--current .steps_bar_component__marker {
+	background: var(--accent);
+}
+
+.steps_bar_component__item--stopped .steps_bar_component__marker {
+	background: var(--red);
+}
+
+.steps_bar_component__label {
+	overflow: hidden;
+	font-size: 13px;
+	color: var(--muted);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.steps_bar_component__item--done .steps_bar_component__label {
+	color: var(--text-2);
+}
+
+.steps_bar_component__item--current .steps_bar_component__label,
+.steps_bar_component__item--stopped .steps_bar_component__label {
+	font-weight: 500;
+	color: var(--text);
+}

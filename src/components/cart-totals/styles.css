@@ -3,14 +3,14 @@
 	gap: var(--space-2xs);
 	margin: 0;
 	padding-top: var(--space-sm);
-	border-top: var(--rule-hair) solid var(--color-rule);
+	border-top: var(--rule-hair) solid var(--line);
 }
 
 .cart_totals_component__row {
 	display: flex;
 	justify-content: space-between;
 	gap: var(--space-sm);
-	color: var(--color-ink-2);
+	color: var(--text-2);
 }
 
 .cart_totals_component__row dd {
@@ -21,5 +21,5 @@
 	padding-top: var(--space-xs);
 	font-size: var(--text-xl);
 	font-weight: 600;
-	color: var(--color-ink);
+	color: var(--text);
 }

@@ -1,11 +1,53 @@
 .quantity_stepper_component {
+	flex: none;
 	display: inline-flex;
 	align-items: center;
-	gap: var(--space-2xs);
+	gap: 2px;
+	padding: 3px;
+	background: var(--accent-soft);
+	border: var(--rule-hair) solid var(--accent-soft-line);
+	border-radius: 22px;
+}
+
+.quantity_stepper_component__button {
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--surface);
+	color: var(--text);
+	font-size: 18px;
+	line-height: 1;
+	cursor: pointer;
+	transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.quantity_stepper_component__button:hover:not(:disabled) {
+	background: var(--surface-2);
+}
+
+.quantity_stepper_component__button:disabled {
+	color: var(--faint);
+	cursor: not-allowed;
 }
 
 .quantity_stepper_component__value {
-	min-width: 3ch;
-	font-weight: 600;
+	min-width: 22px;
+	font-family: var(--font-mono);
+	font-weight: 500;
 	text-align: center;
+}
+
+.quantity_stepper_component--sm .quantity_stepper_component__button {
+	width: 26px;
+	height: 26px;
+	font-size: 16px;
+}
+
+.quantity_stepper_component--sm .quantity_stepper_component__value {
+	min-width: 18px;
+	font-size: 14px;
 }

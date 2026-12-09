@@ -1,32 +1,32 @@
 .status_history_component {
-	display: grid;
-	gap: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-sm);
 	margin: 0;
 	padding: 0;
 	list-style: none;
-	border-top: var(--rule-hair) solid var(--color-ink);
 }
 
 .status_history_component__item {
-	display: grid;
-	gap: var(--space-3xs);
-	padding: var(--space-sm) 0 var(--space-sm) var(--space-md);
-	border-bottom: var(--rule-hair) solid var(--color-rule);
-	border-left: 3px solid var(--color-grid-strong);
-}
-
-.status_history_component__item:last-child {
-	border-left-color: var(--color-accent);
-}
-
-.status_history_component__label {
-	font-weight: 600;
-}
-
-.status_history_component__meta {
 	display: flex;
-	flex-wrap: wrap;
+	align-items: baseline;
 	gap: var(--space-sm);
-	font-size: var(--text-sm);
-	color: var(--color-muted);
+	font-size: 14px;
+}
+
+.status_history_component__time {
+	flex: none;
+	min-width: 44px;
+	font-family: var(--font-mono);
+	font-size: 13px;
+	color: var(--muted);
+	white-space: nowrap;
+}
+
+.status_history_component__text {
+	min-width: 0;
+}
+
+.status_history_component__actor {
+	color: var(--muted);
 }

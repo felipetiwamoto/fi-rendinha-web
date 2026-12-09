@@ -1,25 +1,40 @@
-/* sem foto por regra: o título grande sobre o papel manila é a cabeça da página */
 .store_page_head_component {
-	display: grid;
-	gap: var(--space-md);
-	justify-items: start;
 	padding-bottom: var(--space-lg);
-	border-bottom: var(--rule-hair) solid var(--color-ink);
+	border-bottom: var(--rule-hair) solid var(--line);
+}
+
+.store_page_head_component__header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: var(--space-md) 20px;
+}
+
+.store_page_head_component__content {
+	display: flex;
+	flex: 1 1 320px;
+	flex-direction: column;
+	gap: 10px;
+	min-width: 0;
 }
 
 .store_page_head_component__title {
-	min-width: 0;
-	max-width: 18ch;
-	font-family: var(--font-display);
-	font-size: clamp(var(--text-3xl), 7vw, 4.5rem);
-	font-weight: 800;
-	line-height: 1;
-	letter-spacing: -0.02em;
+	font-size: clamp(28px, 4vw, 36px);
+	line-height: 1.08;
+	letter-spacing: -0.035em;
 	overflow-wrap: break-word;
+	min-width: 0;
 }
 
 .store_page_head_component__description {
-	max-width: 52ch;
-	font-size: var(--text-lg);
-	color: var(--color-ink-2);
+	max-width: 40rem;
+	font-size: 16px;
+	line-height: 1.5;
+	color: var(--text-2);
+}
+
+.store_page_head_component__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-xs);
 }

@@ -1,0 +1,43 @@
+.switch_row_component {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: var(--space-md);
+}
+
+.switch_row_component--boxed {
+	padding: var(--space-md);
+	background: var(--bg);
+	border: var(--rule-hair) solid var(--line);
+	border-radius: var(--radius-card);
+}
+
+.switch_row_component--card {
+	padding: 24px;
+	background: var(--surface);
+	border: var(--rule-hair) solid var(--line);
+	border-radius: var(--radius-entry);
+}
+
+.switch_row_component__content {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+
+.switch_row_component__title {
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.switch_row_component__title--large {
+	font-size: var(--text-title);
+	font-weight: 600;
+}
+
+.switch_row_component__description {
+	font-size: 13px;
+	line-height: 1.45;
+	color: var(--muted);
+}

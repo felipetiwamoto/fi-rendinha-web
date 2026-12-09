@@ -1,6 +1,11 @@
 .booking_page {
 	display: grid;
 	gap: var(--space-xl);
+	justify-items: stretch;
+}
+
+.booking_page > .mantine-Button-root {
+	justify-self: start;
 }
 
 .booking_page__step {
@@ -10,65 +15,66 @@
 }
 
 .booking_page__subtitle {
-	font-size: var(--text-lg);
+	font-size: 20px;
 	font-weight: 600;
 }
 
 .booking_page__text {
-	color: var(--color-ink-2);
+	color: var(--text-2);
 }
 
 .booking_page__services {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-	gap: var(--space-sm);
-	margin: 0;
-	padding: 0;
-	list-style: none;
+	gap: var(--space-xs);
 }
 
-.booking_page__service {
-	display: grid;
-	gap: var(--space-2xs);
-	width: 100%;
-	height: 100%;
-	padding: var(--space-md);
+.booking_page__days {
+	display: flex;
+	gap: var(--space-xs);
+	padding-bottom: 4px;
+	overflow-x: auto;
+}
+
+.booking_page__day {
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 96px;
+	padding: 10px 14px;
+	background: var(--surface);
+	border: var(--rule-hair) solid var(--line);
+	border-radius: var(--radius-control);
+	color: var(--text);
 	font: inherit;
-	color: var(--color-ink);
 	text-align: left;
-	background: var(--color-paper-2);
-	border: var(--rule-hair) solid var(--color-rule);
-	border-radius: var(--radius-card);
 	cursor: pointer;
-	transition: border-color var(--dur-micro) var(--ease-out);
+	transition: border-color var(--dur-short) var(--ease-out);
 }
 
-.booking_page__service:hover {
-	border-color: var(--color-ink-2);
+.booking_page__day:hover {
+	border-color: var(--line-strong);
 }
 
-.booking_page__service:focus-visible {
-	outline: 2px solid var(--color-focus-ring);
+.booking_page__day:focus-visible {
+	outline: 2px solid var(--accent);
 	outline-offset: 2px;
 }
 
-.booking_page__service--selected {
-	background: var(--color-accent-soft);
-	border-color: var(--color-ink);
+.booking_page__day[aria-pressed='true'] {
+	background: var(--accent-soft);
+	border-color: var(--accent);
 }
 
-.booking_page__service_name {
-	font-weight: 600;
+.booking_page__day_label {
+	font-size: 14px;
+	font-weight: 500;
 }
 
-.booking_page__service_description {
-	font-size: var(--text-sm);
-	color: var(--color-ink-2);
-}
-
-.booking_page__service_meta {
-	font-size: var(--text-sm);
-	color: var(--color-muted);
+.booking_page__day_count {
+	font-size: 12px;
+	color: var(--muted);
 }
 
 .booking_page__slots {
@@ -83,8 +89,8 @@
 	justify-items: start;
 	max-width: 420px;
 	padding: var(--space-md);
-	background: var(--color-paper-2);
-	border: var(--rule-hair) solid var(--color-ink);
+	background: var(--surface);
+	border: var(--rule-hair) solid var(--line);
 	border-radius: var(--radius-card);
 }
 
@@ -98,7 +104,7 @@
 
 .booking_page__hint {
 	font-size: var(--text-sm);
-	color: var(--color-muted);
+	color: var(--muted);
 }
 
 @media (prefers-reduced-motion: reduce) {

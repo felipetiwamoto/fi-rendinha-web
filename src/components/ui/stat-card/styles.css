@@ -1,0 +1,31 @@
+.stat_card_component {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 18px 20px;
+	background: var(--surface);
+	border: var(--rule-hair) solid var(--line);
+	border-radius: var(--radius-card);
+}
+
+.stat_card_component--highlight {
+	background: var(--accent-soft);
+	border-color: var(--accent-soft-line);
+}
+
+.stat_card_component__label {
+	font-size: 14px;
+	color: var(--muted);
+}
+
+.stat_card_component--highlight .stat_card_component__label {
+	color: var(--text-2);
+}
+
+.stat_card_component__value {
+	font-family: var(--font-display);
+	font-weight: 600;
+	font-size: 30px;
+	letter-spacing: -0.03em;
+	line-height: 1.1;
+}

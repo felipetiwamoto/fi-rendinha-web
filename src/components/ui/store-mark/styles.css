@@ -1,0 +1,45 @@
+.store_mark_component {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 11px;
+	background: var(--accent);
+	border: var(--rule-hair) solid var(--accent-edge);
+	color: var(--on-accent);
+	font-family: var(--font-display);
+	font-weight: 600;
+	font-size: 15px;
+	letter-spacing: -0.02em;
+}
+
+.store_mark_component--xs {
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+	font-size: 13px;
+}
+
+.store_mark_component--sm {
+	width: 36px;
+	height: 36px;
+	border-radius: 9px;
+	font-size: 14px;
+}
+
+.store_mark_component--lg {
+	width: 72px;
+	height: 72px;
+	border-radius: 18px;
+	font-size: 26px;
+}
+
+@media (max-width: 40rem) {
+	.store_mark_component--lg {
+		width: 56px;
+		height: 56px;
+		border-radius: 14px;
+		font-size: 20px;
+	}
+}

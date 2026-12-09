@@ -12,21 +12,22 @@ const MenuPageCopyPage = (_props: MenuPageCopyPageProps): JSX.Element => {
 	const profile = useQuery({ queryKey: queryKeys.storeProfile, queryFn: myStoreApi.getProfile })
 
 	return (
-		<div>
+		<>
 			<PageHeaderComponent
 				title="Página do cardápio"
 				description="O título e a descrição que o cliente lê ao abrir o seu cardápio."
 			/>
 			{profile.error && <Alert color="red">{profile.error.message}</Alert>}
-			{profile.isLoading && <Skeleton height={240} radius="md" />}
+			{profile.isLoading && <Skeleton height={320} radius="lg" />}
 			{profile.data && (
 				<PageCopyFormComponent
 					initial={profile.data.menuPage}
+					storeName={profile.data.name}
 					publicPath={`/loja/cardapio/${profile.data.publicSlug}`}
 					onSave={myStoreApi.updateMenuPage}
 				/>
 			)}
-		</div>
+		</>
 	)
 }
 

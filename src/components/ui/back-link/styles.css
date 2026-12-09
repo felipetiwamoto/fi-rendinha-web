@@ -1,0 +1,10 @@
+.back_link_component {
+	align-self: flex-start;
+	font-size: 14px;
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.back_link_component:hover {
+	text-decoration: underline;
+}

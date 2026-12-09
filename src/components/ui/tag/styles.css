@@ -1,0 +1,10 @@
+.tag_component {
+	display: inline-flex;
+	padding: 2px 8px;
+	border-radius: var(--radius-pill);
+	background: var(--surface-2);
+	color: var(--text-2);
+	font-size: 12px;
+	font-weight: 500;
+	white-space: nowrap;
+}

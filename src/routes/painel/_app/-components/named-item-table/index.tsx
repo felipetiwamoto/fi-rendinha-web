@@ -1,11 +1,16 @@
-import { Button, Group } from '@mantine/core'
+import { Button, Table } from '@mantine/core'
 import type { JSX } from 'react'
 import './styles.css'
 import type { NamedItemTableComponentProps } from './types.ts'
 
 const block = 'named_item_table_component'
 
-/** Tabela das páginas de categorias e tags: nome, quantos produtos usam e as ações. */
+const formatProductCount = (count: number): string => {
+	if (count === 0) return 'Nenhum produto'
+	return count === 1 ? '1 produto' : `${count} produtos`
+}
+
+/** Lista das páginas de categorias e tags: nome, quantos produtos usam e as ações. */
 export const NamedItemTableComponent = ({
 	items,
 	nameHeader,
@@ -13,34 +18,34 @@ export const NamedItemTableComponent = ({
 	onRemove,
 }: NamedItemTableComponentProps): JSX.Element => {
 	return (
-		<table className={block}>
-			<thead>
-				<tr>
-					<th className={`${block}__head`}>{nameHeader}</th>
-					<th className={`${block}__head ${block}__head--number`}>Produtos</th>
-					<th className={`${block}__head`}>
-						<span className="visually-hidden">Ações</span>
-					</th>
-				</tr>
-			</thead>
-			<tbody>
-				{items.map((item) => (
-					<tr key={item.id} className={`${block}__item`}>
-						<td className={`${block}__name`}>{item.name}</td>
-						<td className={`${block}__count num`}>{item.productCount}</td>
-						<td className={`${block}__actions`}>
-							<Group gap="xs" justify="flex-end" wrap="nowrap">
-								<Button variant="default" size="xs" onClick={() => onEdit(item.id)}>
+		<Table.ScrollContainer className={block} minWidth={480}>
+			<Table highlightOnHover>
+				<Table.Thead>
+					<Table.Tr>
+						<Table.Th>{nameHeader}</Table.Th>
+						<Table.Th>Uso</Table.Th>
+						<Table.Th>
+							<span className="visually-hidden">Ações</span>
+						</Table.Th>
+					</Table.Tr>
+				</Table.Thead>
+				<Table.Tbody>
+					{items.map((item) => (
+						<Table.Tr key={item.id}>
+							<Table.Td className={`${block}__name`}>{item.name}</Table.Td>
+							<Table.Td className={`${block}__count`}>{formatProductCount(item.productCount)}</Table.Td>
+							<Table.Td className={`${block}__actions`}>
+								<Button variant="default" size="sm" onClick={() => onEdit(item.id)}>
 									Editar
 								</Button>
-								<Button variant="subtle" color="red" size="xs" onClick={() => onRemove(item.id)}>
+								<Button variant="subtle" color="red" size="sm" onClick={() => onRemove(item.id)}>
 									Remover
 								</Button>
-							</Group>
-						</td>
-					</tr>
-				))}
-			</tbody>
-		</table>
+							</Table.Td>
+						</Table.Tr>
+					))}
+				</Table.Tbody>
+			</Table>
+		</Table.ScrollContainer>
 	)
 }

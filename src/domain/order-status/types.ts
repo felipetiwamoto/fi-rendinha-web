@@ -19,3 +19,12 @@ export type OrderActionText = {
 	label: FulfillmentText
 	destructive: boolean
 }
+
+/** Onde o pedido está no caminho até concluir, para a barra de etapas do cliente. */
+export type OrderProgress = {
+	steps: string[]
+	/** Índice da etapa atual. */
+	current: number
+	/** Recusado ou cancelado: a barra para onde estava e fica vermelha. */
+	stopped: boolean
+}

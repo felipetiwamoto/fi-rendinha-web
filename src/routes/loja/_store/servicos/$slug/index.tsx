@@ -1,4 +1,4 @@
-import { Alert, Button, Chip, Group, Skeleton } from '@mantine/core'
+import { Alert, Button, Skeleton } from '@mantine/core'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, createFileRoute, useNavigate, useRouterState } from '@tanstack/react-router'
 import { useState, type JSX } from 'react'
@@ -10,6 +10,7 @@ import { queryKeys } from '../../../../../api/query-keys.ts'
 import { publicServicesApi } from '../../../../../api/services/index.ts'
 import { publicStoresApi } from '../../../../../api/stores/index.ts'
 import { PhoneInputComponent } from '../../../../../components/ui/phone-input/index.tsx'
+import { OptionCardComponent } from '../../../../../components/ui/option-card/index.tsx'
 import { QueryStateComponent } from '../../../../../components/ui/query-state/index.tsx'
 import { formatMoney } from '../../../../../domain/money/index.ts'
 import { useSessionStore } from '../../../../../stores/session/index.ts'
@@ -163,6 +164,7 @@ const BookingPage = (_props: BookingPageProps): JSX.Element => {
 		<div className={block}>
 			{store.data && (
 				<StorePageHeadComponent
+					storeName={store.data.profile.name}
 					title={store.data.profile.servicesPage.title}
 					description={store.data.profile.servicesPage.description}
 				/>
@@ -179,32 +181,20 @@ const BookingPage = (_props: BookingPageProps): JSX.Element => {
 					skeletonRows={2}
 					onRetry={() => void services.refetch()}
 				>
-					<ul className={`${block}__services`}>
-						{(services.data ?? []).map((service) => {
-							const selected = service.id === servico
-							return (
-								<li key={service.id}>
-									<button
-										type="button"
-										className={`${block}__service ${selected ? `${block}__service--selected` : ''}`}
-										aria-pressed={selected}
-										onClick={() => updateSearch({ servico: service.id })}
-									>
-										<span className={`${block}__service_name`}>{service.name}</span>
-										{service.description && (
-											<span className={`${block}__service_description`}>
-												{service.description}
-											</span>
-										)}
-										<span className={`${block}__service_meta num`}>
-											{formatDurationMinutes(service.durationMinutes)},{' '}
-											{formatMoney(service.priceCents)}
-										</span>
-									</button>
-								</li>
-							)
-						})}
-					</ul>
+					<div className={`${block}__services`} role="group" aria-label="Serviços">
+						{(services.data ?? []).map((service) => (
+							<OptionCardComponent
+								key={service.id}
+								title={service.name}
+								description={[service.description, formatDurationMinutes(service.durationMinutes)]
+									.filter(Boolean)
+									.join('. ')}
+								aside={formatMoney(service.priceCents)}
+								selected={service.id === servico}
+								onSelect={() => updateSearch({ servico: service.id })}
+							/>
+						))}
+					</div>
 				</QueryStateComponent>
 			</section>
 
@@ -220,20 +210,22 @@ const BookingPage = (_props: BookingPageProps): JSX.Element => {
 						skeletonRows={1}
 						onRetry={() => void days.refetch()}
 					>
-						<Chip.Group
-							value={dia ?? ''}
-							onChange={(value) =>
-								updateSearch({ servico, dia: typeof value === 'string' ? value : undefined })
-							}
-						>
-							<Group gap="xs">
-								{(days.data ?? []).map((day) => (
-									<Chip key={day.date} value={day.date} variant="outline">
-										{formatShortDate(day.date)}
-									</Chip>
-								))}
-							</Group>
-						</Chip.Group>
+						<div className={`${block}__days`} role="group" aria-label="Dias com horário livre">
+							{(days.data ?? []).map((day) => (
+								<button
+									key={day.date}
+									type="button"
+									className={`${block}__day`}
+									aria-pressed={day.date === dia}
+									onClick={() => updateSearch({ servico, dia: day.date })}
+								>
+									<span className={`${block}__day_label`}>{formatShortDate(day.date)}</span>
+									<span className={`${block}__day_count`}>
+										{day.slots.length} {day.slots.length === 1 ? 'horário' : 'horários'}
+									</span>
+								</button>
+							))}
+						</div>
 					</QueryStateComponent>
 				</section>
 			)}
@@ -249,7 +241,6 @@ const BookingPage = (_props: BookingPageProps): JSX.Element => {
 						{selectedDay.slots.map((slot) => (
 							<Button
 								key={slot}
-								className="num"
 								variant={slot === validStartTime ? 'filled' : 'default'}
 								aria-pressed={slot === validStartTime}
 								onClick={() => setStartTime(slot)}

@@ -1,6 +1,8 @@
 import { NumberInput } from '@mantine/core'
 import { useState, type JSX } from 'react'
 import { centsToReais, reaisToCents } from '../../../domain/money/index.ts'
+import { InputAddonComponent } from '../input-addon/index.tsx'
+import './styles.css'
 import type { MoneyInputComponentProps } from './types.ts'
 
 const block = 'money_input_component'
@@ -46,7 +48,9 @@ export const MoneyInputComponent = ({
 	return (
 		<NumberInput
 			className={className ? `${block} ${className}` : block}
-			prefix="R$ "
+			leftSection={<InputAddonComponent>R$</InputAddonComponent>}
+			leftSectionWidth={46}
+			classNames={{ input: `${block}__input` }}
 			decimalSeparator=","
 			thousandSeparator="."
 			decimalScale={2}

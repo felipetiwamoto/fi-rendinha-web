@@ -1,0 +1,57 @@
+.panel_sidebar_component {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	padding: 20px 12px;
+}
+
+.panel_sidebar_component__group {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+/* o rótulo da seção é o único texto em caixa alta do painel: vem do design */
+.panel_sidebar_component__label {
+	margin: 0 12px 6px;
+	font-family: var(--font-mono);
+	font-size: 12px;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--muted);
+}
+
+.panel_sidebar_component__link {
+	display: block;
+	padding: 9px 12px;
+	border-radius: var(--radius-pill);
+	font-size: 14px;
+	color: var(--text-2);
+	text-decoration: none;
+	transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.panel_sidebar_component__link:hover {
+	background: var(--surface-2);
+	color: var(--text);
+}
+
+.panel_sidebar_component__link--active,
+.panel_sidebar_component__link--active:hover {
+	background: var(--accent-soft);
+	color: var(--text);
+	font-weight: 500;
+}
+
+.panel_sidebar_component__public_link {
+	display: flex;
+	align-items: center;
+	gap: var(--space-xs);
+	margin-bottom: var(--space-xs);
+	padding: 12px;
+	border: var(--rule-hair) dashed var(--line-strong);
+	border-radius: var(--radius-control);
+	font-size: 14px;
+	font-weight: 500;
+	text-decoration: none;
+}

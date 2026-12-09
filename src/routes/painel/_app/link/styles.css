@@ -1,0 +1,122 @@
+.store_link_page__columns {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: var(--space-lg);
+}
+
+.store_link_page__form {
+	flex: 999 1 520px;
+	min-width: 0;
+}
+
+.store_link_page__card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-lg);
+}
+
+.store_link_page__slug_input {
+	height: 52px;
+	font-family: var(--font-mono);
+	font-size: 16px;
+	font-weight: 500;
+}
+
+.store_link_page__pages {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.store_link_page__label {
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.store_link_page__hint {
+	font-size: 13px;
+	line-height: 1.45;
+	color: var(--muted);
+}
+
+.store_link_page__page_item {
+	display: flex;
+	align-items: center;
+	gap: var(--space-sm);
+	padding: 12px 12px 12px 16px;
+	background: var(--bg);
+	border: var(--rule-hair) solid var(--line);
+	border-radius: var(--radius-card);
+}
+
+.store_link_page__page_label {
+	flex: none;
+	width: 72px;
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--muted);
+}
+
+.store_link_page__page_url {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	font-family: var(--font-mono);
+	font-size: 14px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.store_link_page__aside {
+	display: flex;
+	flex: 1 1 340px;
+	flex-direction: column;
+	gap: var(--space-md);
+	min-width: 0;
+}
+
+.store_link_page__qr {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--space-md);
+	text-align: center;
+}
+
+.store_link_page__qr > :first-child {
+	align-self: stretch;
+	text-align: left;
+}
+
+/* prévia do cartão de compartilhamento: o tangerina é fixo, como a imagem gerada */
+.store_link_page__share_image {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	gap: 4px;
+	min-height: 140px;
+	padding: 24px;
+	background: var(--accent);
+	color: var(--on-accent);
+}
+
+.store_link_page__share_domain {
+	font-family: var(--font-mono);
+	font-size: 12px;
+}
+
+.store_link_page__share_name {
+	font-family: var(--font-display);
+	font-weight: 600;
+	font-size: 26px;
+	letter-spacing: -0.03em;
+	line-height: 1.05;
+}
+
+.store_link_page__share_content {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 14px 18px;
+}

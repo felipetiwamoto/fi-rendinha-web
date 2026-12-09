@@ -3,4 +3,6 @@ export type StoreQrCodeComponentProps = {
 	url: string
 	/** Nome do arquivo baixado, sem extensão. */
 	fileName: string
+	/** Título da folha impressa: o nome da loja. */
+	title: string
 }

@@ -1,0 +1,36 @@
+.order_page__columns {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: var(--space-lg);
+}
+
+.order_page__main {
+	flex: 999 1 480px;
+}
+
+.order_page__aside {
+	display: flex;
+	flex: 1 1 300px;
+	flex-direction: column;
+	gap: var(--space-md);
+	min-width: 0;
+}
+
+.order_page__customer {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.order_page__name {
+	font-size: 15px;
+	font-weight: 500;
+}
+
+.order_page__phone {
+	margin-bottom: var(--space-xs);
+	font-family: var(--font-mono);
+	font-size: 14px;
+	color: var(--text-2);
+}

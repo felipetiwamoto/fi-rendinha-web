@@ -83,3 +83,8 @@ export const EMPTY_DELIVERY_ADDRESS: DeliveryAddress = {
 	city: '',
 	state: '',
 }
+
+/** Largura da seção do Mantine para caber o texto de um addon ("R$", "km"), com respiro dos dois lados. */
+export const getAddonWidth = (text: string): string => {
+	return `calc(${text.length}ch + 26px)`
+}

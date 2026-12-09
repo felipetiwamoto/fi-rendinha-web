@@ -6,10 +6,19 @@ import type { StatusActionItem, StatusActionsComponentProps } from './types.ts'
 
 const block = 'status_actions_component'
 
-/** A primeira ação é a que move o fluxo para frente; as destrutivas ficam discretas. */
-const getVariant = (action: StatusActionItem, index: number): string => {
-	if (action.destructive) return 'subtle'
-	if (index === 0) return 'filled'
+/** A primeira ação que não encerra nada move o fluxo para frente: é a principal e fica por último, à direita. */
+const sortActions = (actions: StatusActionItem[]): StatusActionItem[] => {
+	const primary = actions.find((action) => !action.destructive)
+	const others = actions.filter((action) => action !== primary)
+	const destructive = others.filter((action) => action.destructive)
+	const neutral = others.filter((action) => !action.destructive)
+
+	return [...destructive, ...neutral, ...(primary ? [primary] : [])]
+}
+
+const getVariant = (action: StatusActionItem, primary: StatusActionItem | undefined): string => {
+	if (action.destructive) return 'outline'
+	if (action === primary) return 'filled'
 	return 'default'
 }
 
@@ -28,6 +37,9 @@ export const StatusActionsComponent = ({
 	const [confirmError, setConfirmError] = useState<string | undefined>(undefined)
 
 	if (actions.length === 0) return null
+
+	const sortedActions = sortActions(actions)
+	const primaryAction = actions.find((action) => !action.destructive)
 
 	const run = async (action: StatusActionItem): Promise<void> => {
 		setPendingKey(action.key)
@@ -51,11 +63,11 @@ export const StatusActionsComponent = ({
 
 	return (
 		<Group className={block} gap="xs" wrap="wrap">
-			{actions.map((action, index) => (
+			{sortedActions.map((action) => (
 				<Button
 					key={action.key}
 					size={size}
-					variant={getVariant(action, index)}
+					variant={getVariant(action, primaryAction)}
 					color={action.destructive ? 'red' : undefined}
 					loading={pendingKey === action.key && !action.destructive}
 					disabled={pendingKey !== null && pendingKey !== action.key}

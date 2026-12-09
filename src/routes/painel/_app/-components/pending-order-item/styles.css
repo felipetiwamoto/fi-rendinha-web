@@ -1,0 +1,64 @@
+.pending_order_item_component {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-sm) 20px;
+	padding: 18px 20px;
+	border-bottom: var(--rule-hair) solid var(--line);
+}
+
+.pending_order_item_component:last-child {
+	border-bottom: 0;
+}
+
+.pending_order_item_component__content {
+	display: flex;
+	flex: 1 1 260px;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+
+.pending_order_item_component__heading {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+.pending_order_item_component__number {
+	font-family: var(--font-mono);
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.pending_order_item_component__customer {
+	font-size: 15px;
+	font-weight: 500;
+}
+
+.pending_order_item_component__time {
+	font-size: 13px;
+	color: var(--muted);
+}
+
+.pending_order_item_component__items {
+	overflow: hidden;
+	font-size: 14px;
+	color: var(--text-2);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.pending_order_item_component__total {
+	font-family: var(--font-mono);
+	font-size: 15px;
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.pending_order_item_component__actions {
+	display: flex;
+	align-items: center;
+	gap: var(--space-xs);
+}

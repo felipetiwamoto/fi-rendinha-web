@@ -1,6 +1,6 @@
 .delivery_pricing_fields_component {
 	display: grid;
-	gap: var(--space-xs);
+	gap: var(--space-md);
 }
 
 .delivery_pricing_fields_component__fields {
@@ -9,9 +9,9 @@
 	gap: var(--space-sm);
 }
 
-.delivery_pricing_fields_component__hint {
-	font-size: var(--text-sm);
-	color: var(--color-muted);
+.delivery_pricing_fields_component__examples {
+	font-family: var(--font-mono);
+	white-space: nowrap;
 }
 
 @media (max-width: 40rem) {

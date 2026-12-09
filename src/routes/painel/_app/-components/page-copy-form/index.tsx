@@ -1,9 +1,11 @@
-import { Alert, Button, Group, Stack, TextInput, Textarea } from '@mantine/core'
+import { Alert, Button, TextInput, Textarea } from '@mantine/core'
 import { useForm } from '@tanstack/react-form'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { JSX } from 'react'
 import { z } from 'zod'
 import { queryKeys } from '../../../../../api/query-keys.ts'
+import { CardComponent } from '../../../../../components/ui/card/index.tsx'
+import { StoreMarkComponent } from '../../../../../components/ui/store-mark/index.tsx'
 import { fieldError } from '../../../../../utils/form/index.ts'
 import { showSuccessNotification } from '../../../../../utils/notifications/index.ts'
 import './styles.css'
@@ -16,8 +18,13 @@ const schema = z.object({
 	description: z.string().trim().max(300, 'Use até 300 caracteres.'),
 })
 
-/** Título e descrição do topo de uma página pública (cardápio ou serviços). */
-export const PageCopyFormComponent = ({ initial, publicPath, onSave }: PageCopyFormComponentProps): JSX.Element => {
+/** Título e descrição do topo de uma página pública (cardápio ou serviços), com a prévia ao lado. */
+export const PageCopyFormComponent = ({
+	initial,
+	storeName,
+	publicPath,
+	onSave,
+}: PageCopyFormComponentProps): JSX.Element => {
 	const queryClient = useQueryClient()
 
 	const save = useMutation({
@@ -35,50 +42,79 @@ export const PageCopyFormComponent = ({ initial, publicPath, onSave }: PageCopyF
 	})
 
 	return (
-		<form
-			className={block}
-			onSubmit={(event) => {
-				event.preventDefault()
-				void form.handleSubmit()
-			}}
-		>
-			<Stack>
-				{save.error && <Alert color="red">{save.error.message}</Alert>}
-				<form.Field name="title">
-					{(field) => (
-						<TextInput
-							label="Título"
-							description="O nome grande no topo da página."
-							value={field.state.value}
-							onChange={(event) => field.handleChange(event.currentTarget.value)}
-							onBlur={field.handleBlur}
-							error={fieldError(field.state.meta)}
-						/>
+		<div className={block}>
+			<form
+				className={`${block}__form`}
+				noValidate
+				onSubmit={(event) => {
+					event.preventDefault()
+					void form.handleSubmit()
+				}}
+			>
+				<CardComponent padding="lg" className={`${block}__card`}>
+					{save.error && <Alert color="red">{save.error.message}</Alert>}
+					<form.Field name="title">
+						{(field) => (
+							<TextInput
+								label="Título"
+								description="O nome grande no topo da página."
+								value={field.state.value}
+								onChange={(event) => field.handleChange(event.currentTarget.value)}
+								onBlur={field.handleBlur}
+								error={fieldError(field.state.meta)}
+							/>
+						)}
+					</form.Field>
+					<form.Field name="description">
+						{(field) => (
+							<Textarea
+								label="Descrição"
+								description="Uma ou duas frases logo abaixo do título."
+								autosize
+								minRows={3}
+								value={field.state.value}
+								onChange={(event) => field.handleChange(event.currentTarget.value)}
+								onBlur={field.handleBlur}
+								error={fieldError(field.state.meta)}
+							/>
+						)}
+					</form.Field>
+					<CardComponent.Footer>
+						<Button
+							variant="default"
+							component="a"
+							href={publicPath}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							Ver a página
+						</Button>
+						<Button type="submit" loading={save.isPending}>
+							Salvar texto
+						</Button>
+					</CardComponent.Footer>
+				</CardComponent>
+			</form>
+
+			<CardComponent padding="md" tone="muted" className={`${block}__preview`}>
+				<CardComponent.Header
+					size="sm"
+					title="Prévia"
+					description="Assim o topo da página aparece para o cliente."
+				/>
+				<form.Subscribe selector={(state) => state.values}>
+					{(values) => (
+						<div className={`${block}__page`}>
+							<div className={`${block}__store`}>
+								<StoreMarkComponent name={storeName} size="sm" />
+								<span className={`${block}__store_name`}>{storeName}</span>
+							</div>
+							<p className={`${block}__title`}>{values.title || 'Título da página'}</p>
+							{values.description && <p className={`${block}__description`}>{values.description}</p>}
+						</div>
 					)}
-				</form.Field>
-				<form.Field name="description">
-					{(field) => (
-						<Textarea
-							label="Descrição"
-							description="Uma ou duas frases logo abaixo do título."
-							autosize
-							minRows={2}
-							value={field.state.value}
-							onChange={(event) => field.handleChange(event.currentTarget.value)}
-							onBlur={field.handleBlur}
-							error={fieldError(field.state.meta)}
-						/>
-					)}
-				</form.Field>
-				<Group justify="space-between">
-					<a className={`${block}__link`} href={publicPath} target="_blank" rel="noopener noreferrer">
-						Ver a página
-					</a>
-					<Button type="submit" loading={save.isPending}>
-						Salvar texto
-					</Button>
-				</Group>
-			</Stack>
-		</form>
+				</form.Subscribe>
+			</CardComponent>
+		</div>
 	)
 }

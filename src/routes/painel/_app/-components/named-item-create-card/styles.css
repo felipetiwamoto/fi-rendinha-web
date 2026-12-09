@@ -1,0 +1,5 @@
+.named_item_create_card_component__form {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-md);
+}

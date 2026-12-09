@@ -1,4 +1,3 @@
-import { ActionIcon } from '@mantine/core'
 import type { JSX } from 'react'
 import './styles.css'
 import type { QuantityStepperComponentProps } from './types.ts'
@@ -9,9 +8,12 @@ export const QuantityStepperComponent = ({
 	value,
 	max,
 	itemName,
+	size = 'md',
 	onChange,
 	onRemove,
 }: QuantityStepperComponentProps): JSX.Element => {
+	const canRemove = value <= 1 && Boolean(onRemove)
+
 	const decrease = (): void => {
 		if (value > 1) {
 			onChange(value - 1)
@@ -21,28 +23,28 @@ export const QuantityStepperComponent = ({
 	}
 
 	return (
-		<div className={block} role="group" aria-label={`Quantidade de ${itemName}`}>
-			<ActionIcon
-				variant="default"
-				size="lg"
+		<div className={`${block} ${block}--${size}`} role="group" aria-label={`Quantidade de ${itemName}`}>
+			<button
+				type="button"
+				className={`${block}__button`}
 				onClick={decrease}
 				disabled={value <= 1 && !onRemove}
-				aria-label={value <= 1 && onRemove ? `Tirar ${itemName}` : `Diminuir ${itemName}`}
+				aria-label={canRemove ? `Tirar ${itemName}` : `Diminuir ${itemName}`}
 			>
 				<span aria-hidden="true">−</span>
-			</ActionIcon>
-			<output className={`${block}__value num`} aria-live="polite">
+			</button>
+			<output className={`${block}__value`} aria-live="polite">
 				{value}
 			</output>
-			<ActionIcon
-				variant="default"
-				size="lg"
+			<button
+				type="button"
+				className={`${block}__button`}
 				onClick={() => onChange(value + 1)}
 				disabled={value >= max}
 				aria-label={`Aumentar ${itemName}`}
 			>
 				<span aria-hidden="true">+</span>
-			</ActionIcon>
+			</button>
 		</div>
 	)
 }

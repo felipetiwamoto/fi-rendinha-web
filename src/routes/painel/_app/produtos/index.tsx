@@ -1,16 +1,18 @@
-import { Button, Group, Pagination, SegmentedControl, TextInput } from '@mantine/core'
+import { Button, Pagination, SegmentedControl, TextInput } from '@mantine/core'
 import { useQuery } from '@tanstack/react-query'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState, type JSX } from 'react'
 import { categoriesApi, productsApi, tagsApi } from '../../../../api/catalog/index.ts'
-import type { Category, Product } from '../../../../api/catalog/types.ts'
+import type { Product } from '../../../../api/catalog/types.ts'
 import { queryKeys } from '../../../../api/query-keys.ts'
 import { PageHeaderComponent } from '../../../../components/ui/page-header/index.tsx'
 import { QueryStateComponent } from '../../../../components/ui/query-state/index.tsx'
-import { formatMoney } from '../../../../domain/money/index.ts'
+import { CardComponent } from '../../../../components/ui/card/index.tsx'
+import { IconComponent } from '../../../../components/ui/icon/index.tsx'
 import { ProductCreateFormComponent } from '../-components/product-create-form/index.tsx'
 import { ProductEditFormComponent } from '../-components/product-edit-form/index.tsx'
 import { ProductRemoveConfirmComponent } from '../-components/product-remove-confirm/index.tsx'
+import { ProductTableComponent } from '../-components/product-table/index.tsx'
 import { ProductStatusFilter } from './enums.ts'
 import './styles.css'
 import type { ProductsPageProps, ProductsSearch } from './types.ts'
@@ -55,29 +57,27 @@ const ProductsPage = (_props: ProductsPageProps): JSX.Element => {
 	const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
 	const visible = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
 
-	const getNames = (ids: string[], items: Category[]): string => {
-		return items
-			.filter((item) => ids.includes(item.id))
-			.map((item) => item.name)
-			.join(', ')
-	}
-
 	const updateSearch = (next: ProductsSearch): void => {
 		void navigate({ search: (prev) => ({ ...prev, ...next }), replace: true })
 	}
 
 	return (
-		<div className={block}>
+		<>
 			<PageHeaderComponent
 				title="Produtos"
 				description="Tudo o que a loja vende. Para aparecer na página pública, o produto precisa estar ativo e no cardápio ativo."
-				actions={<Button onClick={() => setIsCreating(true)}>Novo produto</Button>}
+				actions={
+					<Button leftSection={<IconComponent name="plus" size={16} />} onClick={() => setIsCreating(true)}>
+						Novo produto
+					</Button>
+				}
 			/>
 
-			<Group className={`${block}__filters`} gap="sm" mb="md">
+			<div className={`${block}__filters`}>
 				<TextInput
 					className={`${block}__search`}
 					placeholder="Buscar pelo nome"
+					leftSection={<IconComponent name="search" size={16} />}
 					aria-label="Buscar produto pelo nome"
 					value={q}
 					onChange={(event) => updateSearch({ q: event.currentTarget.value || undefined, page: undefined })}
@@ -87,7 +87,7 @@ const ProductsPage = (_props: ProductsPageProps): JSX.Element => {
 					value={status}
 					onChange={(value) => updateSearch({ status: value as ProductStatusFilter, page: undefined })}
 				/>
-			</Group>
+			</div>
 
 			<QueryStateComponent
 				isLoading={products.isLoading}
@@ -106,62 +106,19 @@ const ProductsPage = (_props: ProductsPageProps): JSX.Element => {
 				}
 				onRetry={() => void products.refetch()}
 			>
-				<div className={`${block}__table_wrapper`}>
-					<table className={`${block}__table`}>
-						<thead>
-							<tr>
-								<th className={`${block}__head`}>Produto</th>
-								<th className={`${block}__head ${block}__head--number`}>Preço</th>
-								<th className={`${block}__head`}>Categorias</th>
-								<th className={`${block}__head`}>Tags</th>
-								<th className={`${block}__head`}>Situação</th>
-								<th className={`${block}__head`}>
-									<span className="visually-hidden">Ações</span>
-								</th>
-							</tr>
-						</thead>
-						<tbody>
-							{visible.map((product) => (
-								<tr key={product.id} className={`${block}__item`}>
-									<td>
-										<p className={`${block}__name`}>{product.name}</p>
-										<p className={`${block}__description`}>{product.description}</p>
-									</td>
-									<td className={`${block}__price num`}>{formatMoney(product.priceCents)}</td>
-									<td className={`${block}__text`}>{getNames(product.categoryIds, categoryList)}</td>
-									<td className={`${block}__text`}>{getNames(product.tagIds, tagList)}</td>
-									<td>
-										<span
-											className={`${block}__status ${product.active ? '' : `${block}__status--inactive`}`}
-										>
-											{product.active ? 'Ativo' : 'Inativo'}
-										</span>
-									</td>
-									<td>
-										<Group gap="xs" justify="flex-end" wrap="nowrap">
-											<Button variant="default" size="xs" onClick={() => setEditing(product)}>
-												Editar
-											</Button>
-											<Button
-												variant="subtle"
-												color="red"
-												size="xs"
-												onClick={() => setRemoving(product)}
-											>
-												Remover
-											</Button>
-										</Group>
-									</td>
-								</tr>
-							))}
-						</tbody>
-					</table>
-				</div>
+				<CardComponent padding="none">
+					<ProductTableComponent
+						products={visible}
+						categories={categoryList}
+						tags={tagList}
+						onEdit={setEditing}
+						onRemove={setRemoving}
+					/>
+				</CardComponent>
 
 				{totalPages > 1 && (
 					<Pagination
 						className={`${block}__pagination`}
-						mt="md"
 						total={totalPages}
 						value={page}
 						onChange={(nextPage) => updateSearch({ page: nextPage })}
@@ -183,7 +140,7 @@ const ProductsPage = (_props: ProductsPageProps): JSX.Element => {
 				onClose={() => setEditing(null)}
 			/>
 			<ProductRemoveConfirmComponent product={removing} onClose={() => setRemoving(null)} />
-		</div>
+		</>
 	)
 }
 

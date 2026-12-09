@@ -1,38 +1,90 @@
 .auth_card_layout_component {
 	min-height: 100dvh;
+	background-color: var(--bg);
+}
+
+.auth_card_layout_component--centered {
 	display: grid;
 	place-items: center;
 	padding: var(--space-lg) var(--space-md);
 }
 
-.auth_card_layout_component__content {
+.auth_card_layout_component--split {
 	display: grid;
-	gap: var(--space-lg);
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.auth_card_layout_component__pitch {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-xl);
+	padding: 32px var(--gutter);
+	border-bottom: var(--rule-hair) solid var(--line);
+}
+
+.auth_card_layout_component__pitch_content {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-md);
+	max-width: 460px;
+}
+
+.auth_card_layout_component__side {
+	display: grid;
+	place-items: center;
+	padding: var(--space-xl) var(--space-md);
+}
+
+.auth_card_layout_component__content {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-md);
 	width: 100%;
 	max-width: 420px;
 }
 
-.auth_card_layout_component__brand,
-.auth_card_layout_component__footer {
+.auth_card_layout_component__brand {
 	display: flex;
 	justify-content: center;
-	text-align: center;
-	font-size: var(--text-sm);
-	color: var(--color-muted);
+	margin-bottom: var(--space-lg);
 }
 
-/* o cartão do caderno: papel claro, anel de tinta e a sombra que levanta */
+.auth_card_layout_component__footer {
+	text-align: center;
+	font-size: 14px;
+	color: var(--muted);
+}
+
 .auth_card_layout_component__card {
-	padding: var(--space-lg);
+	padding: 28px 24px;
+	border: var(--rule-hair) solid var(--line);
 	border-radius: var(--radius-entry);
-	background: var(--color-paper-2);
-	box-shadow:
-		0 0 0 1px var(--color-ink),
-		var(--shadow-lift);
+	background: var(--surface);
+	box-shadow: var(--shadow);
 }
 
 @media (min-width: 40rem) {
 	.auth_card_layout_component__card {
+		padding: 36px;
+	}
+}
+
+@media (min-width: 60rem) {
+	.auth_card_layout_component--split {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	}
+
+	.auth_card_layout_component__pitch {
+		position: sticky;
+		top: 0;
+		justify-content: space-between;
+		height: 100dvh;
+		padding: 40px 56px 56px;
+		border-right: var(--rule-hair) solid var(--line);
+		border-bottom: 0;
+	}
+
+	.auth_card_layout_component__side {
 		padding: var(--space-xl);
 	}
 }

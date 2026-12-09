@@ -1,92 +1,329 @@
-/* Hallmark · shape: app screen · genre: modern-minimal · theme: Furrow (deal manual (tone: caloroso de bairro))
- * nav: top bar + side menu that folds under 60rem · signature: the order queue as a ruled ledger · states: loading, empty, error, full
- * axes: light/grotesk-sans/warm · posture: committed · contrast: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H3 E4 S4 R4 V3 · weakest: H, the public store head carries no picture by rule (text only), so the store name sets large on manila with the open/closed key as the one colour */
-/* Hallmark · waive 39b: .booking_page__service is a selectable card (name, description, duration, price), not a key; it stands as tall as its text */
+/* Rendinha: tokens, base e o acabamento do Mantine para ficar igual ao design. */
 @import url('./tokens.css');
 @import url('./base.css');
 
-/* moulded keys do Furrow: a borda de cima acesa e a de baixo sombreada; ativo afunda 1px */
+/* botões: borda fina, peso médio e um afundar de 1px ao clicar */
 .mantine-Button-root {
-	font-weight: 600;
-	box-shadow:
-		inset 0 1px 0 var(--color-sheet),
-		0 1px 1px var(--color-rule);
+	font-weight: 500;
+	padding-inline: 16px;
 	transition:
 		background-color var(--dur-micro) var(--ease-out),
 		transform var(--dur-micro) var(--ease-out);
 }
 
-.mantine-Button-root[data-variant='filled'] {
-	box-shadow:
-		inset 0 1px 0 color-mix(in oklab, var(--color-sheet) 32%, transparent),
-		inset 0 -1px 0 color-mix(in oklab, var(--color-ink) 10%, transparent);
+.mantine-Button-root[data-size='sm'] {
+	padding-inline: 12px;
 }
 
-.mantine-Button-root[data-variant='subtle'],
-.mantine-Button-root[data-variant='transparent'] {
-	box-shadow: none;
+.mantine-Button-root[data-size='lg'] {
+	padding-inline: 22px;
 }
 
 .mantine-Button-root:active:not(:disabled) {
 	transform: translateY(1px);
 }
 
+.mantine-Button-root:disabled,
+.mantine-Button-root[data-disabled] {
+	background: var(--surface-2);
+	border-color: var(--line);
+	color: var(--faint);
+}
+
+.mantine-ActionIcon-root[data-variant='subtle'] {
+	color: var(--text);
+}
+
+.mantine-ActionIcon-root[data-variant='subtle']:hover {
+	background: var(--surface-2);
+}
+
 .mantine-Button-root:focus-visible,
 .mantine-ActionIcon-root:focus-visible,
-.mantine-NavLink-root:focus-visible,
 .mantine-Anchor-root:focus-visible,
 .mantine-Checkbox-input:focus-visible,
 .mantine-Switch-input:focus-visible + .mantine-Switch-track,
 .mantine-SegmentedControl-input:focus-visible + .mantine-SegmentedControl-label,
-.mantine-Pagination-control:focus-visible,
 .mantine-UnstyledButton-root:focus-visible,
 .mantine-Chip-input:focus-visible + .mantine-Chip-label,
 .mantine-Radio-radio:focus-visible,
+.mantine-Tabs-tab:focus-visible,
 a:focus-visible,
 button:focus-visible {
-	outline: 2px solid var(--color-focus-ring);
+	outline: 2px solid var(--link-hover);
 	outline-offset: 2px;
 }
 
+/* campos */
 .mantine-Input-input {
-	background: var(--color-paper-2);
-	border-color: var(--color-muted);
+	background: var(--surface);
+	border-color: var(--line-strong);
+	color: var(--text);
+}
+
+.mantine-Input-input::placeholder {
+	color: var(--faint);
 }
 
 .mantine-Input-input:focus,
 .mantine-Input-input:focus-within {
-	border-color: var(--color-ink);
-	outline: 2px solid var(--color-focus-ring);
-	outline-offset: 0;
+	border-color: var(--line-strong);
+	outline: 2px solid var(--link-hover);
+	outline-offset: 1px;
+}
+
+.mantine-Input-input[data-error] {
+	border-color: var(--red);
+	color: var(--text);
+}
+
+.mantine-Input-input:read-only:not(select) {
+	background: var(--surface-2);
+	color: var(--muted);
+}
+
+.mantine-Input-section {
+	color: var(--muted);
 }
 
 .mantine-InputWrapper-label {
-	font-weight: 600;
+	margin-bottom: 6px;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--text);
+}
+
+.mantine-InputWrapper-description {
+	font-size: 13px;
+	line-height: 1.45;
+	color: var(--muted);
+}
+
+.mantine-InputWrapper-error {
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--red);
+}
+
+.mantine-InputWrapper-root:has(.mantine-InputWrapper-description)
+	.mantine-Input-wrapper
+	+ .mantine-InputWrapper-description,
+.mantine-Input-wrapper + .mantine-InputWrapper-error {
+	margin-top: 6px;
+}
+
+.mantine-Textarea-input {
+	padding-block: 10px;
+	line-height: 1.5;
+}
+
+.mantine-PinInput-input {
+	width: 52px;
+	height: 56px;
+	font-family: var(--font-mono);
+	font-size: 22px;
+}
+
+/* caixa de seleção e interruptor */
+.mantine-Checkbox-input {
+	border-color: var(--line-strong);
+	background: var(--surface);
+}
+
+.mantine-Checkbox-input:checked {
+	background: var(--accent-edge);
+	border-color: var(--accent-edge);
+}
+
+.mantine-Checkbox-label {
+	font-size: 14px;
+	color: var(--text-2);
+}
+
+.mantine-Switch-track {
+	--switch-width: 42px;
+	--switch-height: 24px;
+	--switch-thumb-size: 18px;
+	--switch-track-label-padding: 3px;
+
+	border: 0;
+	background: var(--line-strong);
+	cursor: pointer;
+}
+
+.mantine-Switch-input:checked + .mantine-Switch-track {
+	background: var(--green);
+}
+
+.mantine-Switch-thumb {
+	border: 0;
+	background: var(--surface);
+	box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+}
+
+.mantine-Switch-input:checked + .mantine-Switch-track .mantine-Switch-thumb {
+	background: var(--surface);
+}
+
+/* segmentado: trilho bege e a opção ativa em papel */
+.mantine-SegmentedControl-root {
+	padding: 4px;
+	gap: 4px;
+	background: var(--surface-3);
+	border-radius: 10px;
+}
+
+.mantine-SegmentedControl-indicator {
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 7px;
+	box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+}
+
+.mantine-SegmentedControl-label {
+	min-height: 36px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding-inline: 14px;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--text);
+}
+
+.mantine-SegmentedControl-label[data-active] {
+	color: var(--text);
+}
+
+/* abas sublinhadas em tangerina */
+.mantine-Tabs-list {
+	gap: 4px;
+	flex-wrap: nowrap;
+	overflow-x: auto;
+}
+
+.mantine-Tabs-list::before {
+	border-color: var(--line);
+}
+
+.mantine-Tabs-tab {
+	padding: 12px 14px;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--muted);
+	white-space: nowrap;
+}
+
+.mantine-Tabs-tab:hover {
+	background: transparent;
+	color: var(--text);
+}
+
+.mantine-Tabs-tab[data-active] {
+	color: var(--text);
+	border-color: var(--accent);
+}
+
+/* superfícies */
+.mantine-Paper-root {
+	background: var(--surface);
 }
 
 .mantine-Paper-root[data-with-border] {
-	border-color: var(--color-rule);
+	border-color: var(--line);
 }
 
 .mantine-Modal-content {
-	background: var(--color-paper-2);
+	border-radius: var(--radius-entry);
+	background: var(--surface);
+}
+
+.mantine-Modal-header {
+	background: var(--surface);
 }
 
 .mantine-Modal-title {
 	font-family: var(--font-display);
-	font-weight: var(--display-weight);
-	letter-spacing: var(--tracking-display);
-	font-size: var(--text-lg);
+	font-size: var(--text-section);
+	font-weight: 600;
+	letter-spacing: -0.025em;
+}
+
+.mantine-Alert-root {
+	border-radius: var(--radius-card);
+	border: 1px solid var(--line);
+	background: var(--surface-2);
+	color: var(--text-2);
+}
+
+.mantine-Alert-root[data-variant='light'][style*='red'],
+.mantine-Alert-root.alert--danger {
+	background: var(--red-soft);
+	border-color: var(--red-line);
+}
+
+.mantine-Alert-message {
+	font-size: 14px;
+	color: var(--text-2);
+}
+
+.mantine-Combobox-dropdown,
+.mantine-Popover-dropdown {
+	background: var(--surface);
+	border-color: var(--line);
+	box-shadow: var(--shadow);
+}
+
+.mantine-Combobox-option[data-combobox-selected] {
+	background: var(--accent-soft);
+	color: var(--text);
 }
 
 .mantine-Notification-root {
-	background: var(--color-paper-2);
-	box-shadow: var(--shadow-card);
+	background: var(--surface);
+	border: 1px solid var(--line);
+	box-shadow: var(--shadow);
 }
 
-/* números que alguém copia para outro lugar (pedido, horário, valor) ficam tabulares */
-.figure_mono {
-	font-family: var(--font-outlier);
-	font-variant-numeric: tabular-nums;
+.mantine-Loader-root {
+	--loader-color: var(--accent-edge);
+}
+
+/* tabelas: cabeçalho discreto, linhas separadas por um fio e respiro lateral igual ao dos cartões */
+.mantine-Table-table {
+	--table-border-color: var(--line);
+	--table-hover-color: var(--bg);
+	font-size: 14px;
+	color: var(--text);
+}
+
+.mantine-Table-th {
+	padding: 12px 20px;
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--muted);
+	white-space: nowrap;
+	background: var(--surface);
+}
+
+.mantine-Table-td {
+	padding: 14px 20px;
+	vertical-align: middle;
+}
+
+.mantine-Table-tbody .mantine-Table-tr:last-of-type {
+	border-bottom: 0;
+}
+
+.mantine-Pagination-control {
+	border-color: var(--line);
+	background: var(--surface);
+	font-family: var(--font-mono);
+	font-size: 13px;
+}
+
+.mantine-Pagination-control[data-active] {
+	border-color: var(--text);
+	background: var(--text);
+	color: var(--bg);
 }

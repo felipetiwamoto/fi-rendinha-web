@@ -1,31 +1,16 @@
-.customer_order_page__layout {
-	display: grid;
-	gap: var(--space-xl);
-	max-width: 640px;
+.customer_order_page__columns {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: var(--space-lg);
 }
 
-.customer_order_page__head {
-	display: grid;
-	gap: var(--space-sm);
-	justify-items: start;
+.customer_order_page__main {
+	flex: 999 1 420px;
+	min-width: 0;
 }
 
-.customer_order_page__title {
-	font-family: var(--font-display);
-	font-size: var(--text-3xl);
-	font-weight: 800;
-}
-
-.customer_order_page__store {
-	color: var(--color-ink-2);
-}
-
-.customer_order_page__section {
-	display: grid;
-	gap: var(--space-sm);
-}
-
-.customer_order_page__subtitle {
-	font-size: var(--text-lg);
-	font-weight: 600;
+.customer_order_page__aside {
+	flex: 1 1 280px;
+	min-width: 0;
 }

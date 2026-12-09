@@ -1,0 +1,54 @@
+.upcoming_appointments_component {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.upcoming_appointments_component__empty {
+	font-size: 14px;
+	color: var(--muted);
+}
+
+.upcoming_appointments_component__item {
+	display: flex;
+	align-items: baseline;
+	gap: 14px;
+}
+
+.upcoming_appointments_component__time {
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	min-width: 48px;
+	font-family: var(--font-mono);
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.upcoming_appointments_component__date {
+	font-size: 12px;
+	font-weight: 400;
+	color: var(--muted);
+}
+
+.upcoming_appointments_component__content {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.upcoming_appointments_component__service {
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.upcoming_appointments_component__meta {
+	font-size: 13px;
+	color: var(--muted);
+}
+
+.upcoming_appointments_component__link {
+	font-size: 14px;
+	font-weight: 500;
+}

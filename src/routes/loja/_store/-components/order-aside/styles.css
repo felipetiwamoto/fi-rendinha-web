@@ -1,0 +1,82 @@
+.order_aside_component__panel {
+	display: none;
+}
+
+.order_aside_component__title {
+	font-size: 17px;
+}
+
+.order_aside_component__empty {
+	font-size: 14px;
+	color: var(--muted);
+}
+
+.order_aside_component__list {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.order_aside_component__item {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 8px var(--space-sm);
+	padding: 12px 0;
+	border-bottom: var(--rule-hair) solid var(--line);
+}
+
+.order_aside_component__name {
+	font-size: 14px;
+	font-weight: 500;
+	overflow-wrap: break-word;
+	min-width: 0;
+}
+
+.order_aside_component__price {
+	font-family: var(--font-mono);
+	font-size: 14px;
+}
+
+/* barra presa embaixo da tela no celular */
+.order_aside_component__bar {
+	position: fixed;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: var(--z-sticky);
+	padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom));
+	background: var(--surface);
+	border-top: var(--rule-hair) solid var(--line);
+}
+
+.order_aside_component__bar_content {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--space-sm);
+	width: 100%;
+}
+
+.order_aside_component__bar_total {
+	font-family: var(--font-mono);
+}
+
+@media (min-width: 60rem) {
+	.order_aside_component__panel {
+		position: sticky;
+		top: calc(64px + var(--space-lg));
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-md);
+		padding: 24px;
+		background: var(--surface);
+		border: var(--rule-hair) solid var(--line);
+		border-radius: var(--radius-entry);
+	}
+
+	.order_aside_component__bar {
+		display: none;
+	}
+}

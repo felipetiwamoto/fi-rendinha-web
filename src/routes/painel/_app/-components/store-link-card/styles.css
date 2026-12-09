@@ -1,0 +1,25 @@
+.store_link_card_component {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-sm);
+}
+
+.store_link_card_component__url {
+	padding: 12px 14px;
+	background: var(--bg);
+	border: var(--rule-hair) solid var(--line);
+	border-radius: var(--radius-control);
+	font-family: var(--font-mono);
+	font-size: 13px;
+	line-height: 1.5;
+	word-break: break-all;
+}
+
+.store_link_card_component__slug {
+	font-weight: 500;
+}
+
+.store_link_card_component__actions {
+	display: flex;
+	gap: var(--space-xs);
+}

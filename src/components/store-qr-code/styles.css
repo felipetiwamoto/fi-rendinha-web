@@ -1,30 +1,25 @@
 .store_qr_code_component {
 	display: flex;
-	flex-wrap: wrap;
-	gap: var(--mantine-spacing-md);
+	flex-direction: column;
 	align-items: center;
+	gap: var(--space-md);
+	width: 100%;
+}
+
+/* o QR fica sempre em papel branco, também no modo escuro, para a câmera ler */
+.store_qr_code_component__frame {
+	padding: var(--space-md);
+	background: var(--qr-paper);
+	border: var(--rule-hair) solid var(--line);
+	border-radius: 12px;
 }
 
 .store_qr_code_component__image {
-	border: 1px solid var(--color-rule);
-	border-radius: var(--mantine-radius-sm);
+	display: block;
 }
 
-.store_qr_code_component__content {
+.store_qr_code_component__actions {
 	display: flex;
-	flex: 1 1 200px;
-	flex-direction: column;
-	gap: var(--mantine-spacing-xs);
-	min-width: 0;
-}
-
-.store_qr_code_component__link {
-	overflow-wrap: anywhere;
-	color: var(--color-ink);
-	font-size: var(--mantine-font-size-sm);
-}
-
-.store_qr_code_component__link:focus-visible {
-	outline: 2px solid var(--color-focus-ring);
-	outline-offset: 2px;
+	gap: var(--space-xs);
+	width: 100%;
 }

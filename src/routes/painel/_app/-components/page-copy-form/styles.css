@@ -1,7 +1,61 @@
 .page_copy_form_component {
-	max-width: 640px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: var(--space-lg);
 }
 
-.page_copy_form_component__link {
-	font-size: var(--text-sm);
+.page_copy_form_component__form {
+	flex: 999 1 420px;
+	min-width: 0;
+}
+
+.page_copy_form_component__card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-md);
+}
+
+.page_copy_form_component__preview {
+	flex: 1 1 320px;
+	min-width: 0;
+}
+
+.page_copy_form_component__page {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 24px;
+	background: var(--surface);
+	border: var(--rule-hair) solid var(--line);
+	border-radius: var(--radius-card);
+}
+
+.page_copy_form_component__store {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.page_copy_form_component__store_name {
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--text-2);
+}
+
+.page_copy_form_component__title {
+	font-family: var(--font-display);
+	font-size: 26px;
+	font-weight: 600;
+	letter-spacing: -0.03em;
+	line-height: 1.1;
+	overflow-wrap: break-word;
+	min-width: 0;
+}
+
+.page_copy_form_component__description {
+	font-size: 15px;
+	line-height: 1.5;
+	color: var(--text-2);
+	overflow-wrap: break-word;
 }
