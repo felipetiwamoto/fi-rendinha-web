@@ -1,0 +1,45 @@
+# Serve o build do front. O HTTPS e o /api ficam no Caddy compartilhado do VPS (~/projects/infra/Caddyfile).
+# Template: ao subir, o nginx troca ${SN_AUTH_URL}, ${SN_AUTH_STORE_API_KEY} e ${SN_AUTH_CUSTOMER_API_KEY}
+# pelos valores do container. As variáveis do próprio nginx ($uri, $1...) ficam como estão.
+
+# DNS do Docker: resolve o endereço da SN Auth a cada requisição, então o front sobe mesmo com ela fora do ar
+resolver 127.0.0.11 valid=30s ipv6=off;
+
+server {
+    listen 80;
+    root /usr/share/nginx/html;
+
+    # login: o mesmo que o proxy do `vp dev` faz. Tira o prefixo e põe a chave da conta,
+    # que fica aqui no servidor e nunca chega ao navegador.
+    location /auth/store/ {
+        set $sn_auth "${SN_AUTH_URL}";
+        rewrite ^/auth/store(/.*)$ $1 break;
+        proxy_pass $sn_auth;
+        proxy_ssl_server_name on;
+        proxy_set_header x-api-key "${SN_AUTH_STORE_API_KEY}";
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+
+    location /auth/customer/ {
+        set $sn_auth "${SN_AUTH_URL}";
+        rewrite ^/auth/customer(/.*)$ $1 break;
+        proxy_pass $sn_auth;
+        proxy_ssl_server_name on;
+        proxy_set_header x-api-key "${SN_AUTH_CUSTOMER_API_KEY}";
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+
+    # arquivos com hash no nome: o navegador pode guardar para sempre
+    location /assets/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+        include /etc/nginx/security-headers.conf;
+    }
+
+    # rotas do TanStack Router (/painel, /loja/...): o que não é arquivo cai no index.html
+    location / {
+        try_files $uri /index.html;
+        add_header Cache-Control "no-cache";
+        include /etc/nginx/security-headers.conf;
+    }
+}
