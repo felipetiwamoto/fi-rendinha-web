@@ -1,18 +1,24 @@
+import type { IconName } from '../../components/ui/icon/types.ts'
+
 export type HomePageProps = Record<string, never>
+
+export type HomeBenefit = {
+	icon: IconName
+	title: string
+	text: string
+}
 
 export type HomeStep = {
 	title: string
 	text: string
 }
 
-export type HomeFeature = {
+export type HomeIdentityItem = {
 	title: string
 	text: string
 }
 
-export type SampleMenuItem = {
-	name: string
-	description: string
-	priceCents: number
-	quantity: number
+export type HomeQuestion = {
+	question: string
+	answer: string
 }

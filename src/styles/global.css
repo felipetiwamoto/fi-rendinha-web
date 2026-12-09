@@ -77,7 +77,8 @@ button:focus-visible {
 	color: var(--text);
 }
 
-.mantine-Input-input:read-only:not(select) {
+/* só campos de verdade: no PasswordInput o .mantine-Input-input é uma div, e div sempre casa com :read-only */
+.mantine-Input-input:is(input, textarea):read-only {
 	background: var(--surface-2);
 	color: var(--muted);
 }
@@ -115,13 +116,6 @@ button:focus-visible {
 .mantine-Textarea-input {
 	padding-block: 10px;
 	line-height: 1.5;
-}
-
-.mantine-PinInput-input {
-	width: 52px;
-	height: 56px;
-	font-family: var(--font-mono);
-	font-size: 22px;
 }
 
 /* caixa de seleção e interruptor */
@@ -326,4 +320,15 @@ button:focus-visible {
 	border-color: var(--text);
 	background: var(--text);
 	color: var(--bg);
+}
+
+/* abas: numa tela estreita a fileira rola para o lado em vez de ser cortada */
+.mantine-Tabs-list {
+	flex-wrap: nowrap;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+.mantine-Tabs-tab {
+	flex: none;
 }

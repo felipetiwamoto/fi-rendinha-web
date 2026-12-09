@@ -12,6 +12,7 @@ import type {
 	StoreProfile,
 	StorePageCopy,
 	StoreProfileInput,
+	StoreSearchResult,
 } from './types.ts'
 
 export const isServicesFeatureEnabled = import.meta.env.VITE_FEATURE_SERVICES !== 'false'
@@ -29,6 +30,9 @@ export const publicStoresApi = {
 	/** Só uma prévia: o checkout recalcula a taxa no servidor e vale a recalculada. */
 	quoteDelivery: (slug: string, address: DeliveryAddress): Promise<DeliveryQuote> =>
 		publicRequest(`/stores/${slug}/delivery-quote`, { method: 'POST', body: address }),
+	/** Lojas pelo nome, para o autocompletar. Precisa de pelo menos 2 letras. */
+	search: (query: string): Promise<StoreSearchResult[]> =>
+		publicRequest(`/stores/search?q=${encodeURIComponent(query)}`),
 }
 
 /** Painel da loja logada. A loja vem do token: nunca de um id enviado pelo navegador. */

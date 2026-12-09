@@ -6,6 +6,7 @@ import { AccountType } from '../../api/auth/enums.ts'
 import { authApi } from '../../api/auth/index.ts'
 import { queryKeys } from '../../api/query-keys.ts'
 import { isServicesFeatureEnabled } from '../../api/stores/index.ts'
+import { StoreSearchComponent } from '../../components/store-search/index.tsx'
 import { BrandComponent } from '../../components/ui/brand/index.tsx'
 import { hasSession, useSessionStore } from '../../stores/session/index.ts'
 import './styles.css'
@@ -46,7 +47,8 @@ const CustomerLayout = (_props: CustomerLayoutProps): JSX.Element => {
 			<header className={`${block}__header`}>
 				<div className={`${block}__bar`}>
 					<BrandComponent to="/conta/pedidos" />
-					<Group gap="xs" wrap="nowrap">
+					<StoreSearchComponent className={`${block}__search`} />
+					<Group className={`${block}__session`} gap="xs" wrap="nowrap">
 						{account.data && <span className={`${block}__account`}>{account.data.name}</span>}
 						<Button variant="subtle" color="gray" size="sm" onClick={logout}>
 							Sair

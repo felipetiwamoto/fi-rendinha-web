@@ -8,7 +8,7 @@ import type { OrderSummaryComponentProps } from './types.ts'
 const block = 'order_summary_component'
 
 /** Itens, totais e modalidade do pedido, a partir da cópia gravada na compra. Loja e cliente veem igual. */
-export const OrderSummaryComponent = ({ order }: OrderSummaryComponentProps): JSX.Element => {
+export const OrderSummaryComponent = ({ order, showFulfillment = true }: OrderSummaryComponentProps): JSX.Element => {
 	return (
 		<div className={block}>
 			<ul className={`${block}__list`}>
@@ -43,18 +43,20 @@ export const OrderSummaryComponent = ({ order }: OrderSummaryComponentProps): JS
 				</div>
 			</dl>
 
-			<dl className={`${block}__details`}>
-				<div className={`${block}__detail`}>
-					<dt className={`${block}__label`}>Modalidade</dt>
-					<dd>{FULFILLMENT_LABELS[order.fulfillment]}</dd>
-				</div>
-				{order.deliveryAddress && (
+			{showFulfillment && (
+				<dl className={`${block}__details`}>
 					<div className={`${block}__detail`}>
-						<dt className={`${block}__label`}>Entregar em</dt>
-						<dd>{formatDeliveryAddress(order.deliveryAddress)}</dd>
+						<dt className={`${block}__label`}>Modalidade</dt>
+						<dd>{FULFILLMENT_LABELS[order.fulfillment]}</dd>
 					</div>
-				)}
-			</dl>
+					{order.deliveryAddress && (
+						<div className={`${block}__detail`}>
+							<dt className={`${block}__label`}>Entregar em</dt>
+							<dd>{formatDeliveryAddress(order.deliveryAddress)}</dd>
+						</div>
+					)}
+				</dl>
+			)}
 		</div>
 	)
 }

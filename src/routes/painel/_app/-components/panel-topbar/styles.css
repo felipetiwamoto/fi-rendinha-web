@@ -20,6 +20,15 @@
 	min-width: 0;
 }
 
+/* o nome da loja encurta; "Sair" nunca */
+.panel_topbar_component__start {
+	flex: 1 1 auto;
+}
+
+.panel_topbar_component__end {
+	flex: none;
+}
+
 .panel_topbar_component__menu_button {
 	display: none;
 }

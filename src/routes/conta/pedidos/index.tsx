@@ -30,7 +30,7 @@ const CustomerOrdersPage = (_props: CustomerOrdersPageProps): JSX.Element => {
 
 	return (
 		<>
-			<PageHeaderComponent title="Meus pedidos" description="Do mais recente para o mais antigo." />
+			<PageHeaderComponent title="Meus pedidos" description="Os pedidos que você fez em lojas da Rendinha." />
 			<QueryStateComponent
 				isLoading={orders.isLoading}
 				error={orders.error}

@@ -14,12 +14,13 @@ import { StatusHistoryComponent } from '../../../../../components/ui/status-hist
 import { WhatsappButtonComponent } from '../../../../../components/ui/whatsapp-button/index.tsx'
 import { Viewer, type OrderAction } from '../../../../../domain/order-status/enums.ts'
 import {
+	FULFILLMENT_LABELS,
 	getOrderActionPresentation,
 	getOrderActions,
 	getOrderStatusPresentation,
 } from '../../../../../domain/order-status/index.ts'
 import { buildStoreToCustomerMessage, formatPhone } from '../../../../../domain/whatsapp/index.ts'
-import { formatDateTime } from '../../../../../utils/format/index.ts'
+import { formatDateTime, formatDeliveryAddress, formatTime } from '../../../../../utils/format/index.ts'
 import { showSuccessNotification } from '../../../../../utils/notifications/index.ts'
 import './styles.css'
 import type { OrderPageProps } from './types.ts'
@@ -28,6 +29,14 @@ const block = 'order_page'
 
 /** O pedido aberto também se atualiza sozinho, para a loja ver um cancelamento do cliente. */
 const REFRESH_INTERVAL_MS = 30_000
+
+/** "Feito hoje às 14:21" ou "Feito em 08/12/2026, 14:21". */
+const describeCreatedAt = (isoDate: string): string => {
+	const isToday = new Date(isoDate).toDateString() === new Date().toDateString()
+	if (isToday) return `Feito hoje às ${formatTime(isoDate)}`
+
+	return `Feito em ${formatDateTime(isoDate)}`
+}
 
 const OrderPage = (_props: OrderPageProps): JSX.Element => {
 	const { orderId } = Route.useParams()
@@ -81,7 +90,7 @@ const OrderPage = (_props: OrderPageProps): JSX.Element => {
 			<PageHeaderComponent
 				title={`Pedido #${data.number}`}
 				titleAside={<StatusBadgeComponent label={status.label} tone={status.tone} />}
-				description={`Feito em ${formatDateTime(data.createdAt)}`}
+				description={`${describeCreatedAt(data.createdAt)} para ${FULFILLMENT_LABELS[data.fulfillment].toLowerCase()}`}
 				actions={
 					<StatusActionsComponent
 						actions={actions}
@@ -95,7 +104,7 @@ const OrderPage = (_props: OrderPageProps): JSX.Element => {
 			<div className={`${block}__columns`}>
 				<CardComponent className={`${block}__main`} padding="md">
 					<CardComponent.Header title="Itens" />
-					<OrderSummaryComponent order={data} />
+					<OrderSummaryComponent order={data} showFulfillment={false} />
 				</CardComponent>
 
 				<aside className={`${block}__aside`}>
@@ -113,7 +122,22 @@ const OrderPage = (_props: OrderPageProps): JSX.Element => {
 							label="Chamar no WhatsApp"
 							fullWidth
 						/>
+						<p className={`${block}__hint`}>
+							O pagamento é combinado direto com o cliente. A Rendinha não cobra nada pelo pedido.
+						</p>
 					</CardComponent>
+
+					{data.deliveryAddress && (
+						<CardComponent padding="sm" className={`${block}__delivery`}>
+							<CardComponent.Header size="sm" title="Entrega" />
+							<p className={`${block}__address`}>{formatDeliveryAddress(data.deliveryAddress)}</p>
+							{data.deliveryDistanceKm !== null && (
+								<p className={`${block}__distance`}>
+									{data.deliveryDistanceKm.toLocaleString('pt-BR')} km da loja
+								</p>
+							)}
+						</CardComponent>
+					)}
 
 					<CardComponent padding="sm">
 						<CardComponent.Header size="sm" title="Histórico" />

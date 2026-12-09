@@ -11,6 +11,12 @@ const SIGNUP_STEPS: AuthPitchStep[] = [
 	{ title: 'Divulgue o link', text: 'Pedidos chegam no painel e no WhatsApp.' },
 ]
 
+const RETURNING_BENEFITS: string[] = [
+	'Aprove pedidos e agendamentos em tempo real',
+	'Monte cardápios, produtos e horários de atendimento',
+	'Sem taxa por pedido: você paga só a mensalidade',
+]
+
 /** O texto à esquerda das telas de entrada da loja. */
 export const AuthPitchComponent = ({ variant }: AuthPitchComponentProps): JSX.Element => {
 	if (variant === AuthPitchVariant.SIGNUP)
@@ -33,10 +39,18 @@ export const AuthPitchComponent = ({ variant }: AuthPitchComponentProps): JSX.El
 
 	return (
 		<div className={block}>
-			<h2 className={`${block}__title`}>Os pedidos da sua loja, num lugar só.</h2>
-			<p className={`${block}__text`}>
-				Aceite, prepare e entregue. O cliente acompanha cada passo e fala com você no WhatsApp.
-			</p>
+			<p className={`${block}__label`}>Área da loja</p>
+			<h2 className={`${block}__title ${block}__title--large`}>
+				Sua loja recebendo pedidos pelo seu próprio link.
+			</h2>
+			<ul className={`${block}__benefits`}>
+				{RETURNING_BENEFITS.map((benefit) => (
+					<li key={benefit} className={`${block}__benefits_item`}>
+						<span className={`${block}__marker`} aria-hidden="true" />
+						{benefit}
+					</li>
+				))}
+			</ul>
 		</div>
 	)
 }

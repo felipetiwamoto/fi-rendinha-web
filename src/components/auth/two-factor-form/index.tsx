@@ -27,12 +27,19 @@ export const TwoFactorFormComponent = ({
 			}}
 		>
 			<Stack>
-				<Text size="sm" c="dimmed" ta="center">
+				<Text size="sm" c="dimmed">
 					Enviamos um código de 6 dígitos para <strong>{email}</strong>. Ele vale por 10 minutos.
 				</Text>
 				{error && <Alert color="red">{error}</Alert>}
-				<Group className={`${block}__pin`}>
+				<fieldset className={`${block}__fieldset`}>
+					<legend className={`${block}__label`}>Código de verificação</legend>
 					<PinInput
+						classNames={{
+							root: `${block}__pin`,
+							pinInput: `${block}__pin_item`,
+							input: `${block}__pin_input`,
+						}}
+						placeholder=""
 						length={TOKEN_LENGTH}
 						type="number"
 						oneTimeCode
@@ -43,8 +50,8 @@ export const TwoFactorFormComponent = ({
 						onComplete={onSubmit}
 						error={Boolean(error)}
 					/>
-				</Group>
-				<Button type="submit" loading={loading} disabled={!complete} fullWidth>
+				</fieldset>
+				<Button type="submit" size="lg" loading={loading} disabled={!complete} fullWidth>
 					Confirmar
 				</Button>
 				<Group justify="space-between">

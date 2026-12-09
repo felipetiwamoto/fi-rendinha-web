@@ -22,8 +22,19 @@
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
+	flex-wrap: wrap;
 	gap: var(--space-sm);
 	min-height: 60px;
+}
+
+/* a busca ocupa o meio da barra; no celular desce para uma linha só dela */
+.customer_layout__search {
+	flex: 1 1 auto;
+	max-width: 380px;
+}
+
+.customer_layout__session {
+	flex: none;
 }
 
 .customer_layout__account {
@@ -41,6 +52,7 @@
 	margin: 0;
 	padding: 0;
 	overflow-x: auto;
+	overflow-y: hidden;
 	list-style: none;
 }
 
@@ -77,4 +89,13 @@
 	max-width: 960px;
 	margin-inline: auto;
 	padding: var(--space-xl) var(--gutter) var(--space-3xl);
+}
+
+@media (max-width: 40rem) {
+	.customer_layout__search {
+		order: 3;
+		flex-basis: 100%;
+		max-width: none;
+		padding-bottom: var(--space-sm);
+	}
 }

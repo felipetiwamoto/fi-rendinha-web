@@ -13,7 +13,10 @@ import { getPublicStoreProducts, publicStoresApi } from '../../../../../api/stor
 import { CartTotalsComponent } from '../../../../../components/cart-totals/index.tsx'
 import { DeliveryAddressFieldsComponent } from '../../../../../components/delivery-address-fields/index.tsx'
 import { PhoneInputComponent } from '../../../../../components/ui/phone-input/index.tsx'
+import { BackLinkComponent } from '../../../../../components/ui/back-link/index.tsx'
+import { NoticeComponent } from '../../../../../components/ui/notice/index.tsx'
 import { QueryStateComponent } from '../../../../../components/ui/query-state/index.tsx'
+import { StatusBadgeComponent } from '../../../../../components/ui/status-badge/index.tsx'
 import { useDebouncedValue } from '@mantine/hooks'
 import { calculateCart } from '../../../../../domain/cart/index.ts'
 import { formatMoney } from '../../../../../domain/money/index.ts'
@@ -146,12 +149,16 @@ const CheckoutFormComponent = ({ slug, store, profile }: CheckoutFormComponentPr
 			</Stack>
 
 			<aside className={`${block}__summary`}>
-				<h2 className={`${block}__subtitle`}>{FULFILLMENT_LABELS[fulfillment]}</h2>
+				<div className={`${block}__summary_header`}>
+					<h2 className={`${block}__summary_title`}>{store.profile.name}</h2>
+					<StatusBadgeComponent label={FULFILLMENT_LABELS[fulfillment]} tone="neutral" />
+				</div>
 				<ul className={`${block}__list`}>
 					{totals.items.map((item) => (
 						<li key={item.product.id} className={`${block}__item`}>
-							<span className="num">{item.quantity}x</span>
+							<span className={`${block}__quantity`}>{item.quantity}×</span>
 							<span className={`${block}__name`}>{item.product.name}</span>
+							<span className={`${block}__price`}>{formatMoney(item.subtotalCents)}</span>
 						</li>
 					))}
 				</ul>
@@ -169,6 +176,9 @@ const CheckoutFormComponent = ({ slug, store, profile }: CheckoutFormComponentPr
 				<p className={`${block}__hint`}>
 					A loja confere preços e disponibilidade ao receber. Você acompanha tudo em Meus pedidos.
 				</p>
+				<NoticeComponent tone="success">
+					A loja recebe seu pedido e combina o pagamento com você pelo WhatsApp. Nada é cobrado por aqui.
+				</NoticeComponent>
 			</aside>
 		</form>
 	)
@@ -189,6 +199,7 @@ const CheckoutPage = (_props: CheckoutPageProps): JSX.Element => {
 
 	return (
 		<div className={block}>
+			<BackLinkComponent label="Seu pedido" to="/loja/carrinho/$slug" params={{ slug }} />
 			<h1 className={`${block}__title`}>Finalizar pedido</h1>
 			<QueryStateComponent
 				isLoading={store.isLoading || account.isLoading || profile.isLoading}

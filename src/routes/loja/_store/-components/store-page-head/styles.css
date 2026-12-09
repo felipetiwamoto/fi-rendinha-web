@@ -1,6 +1,5 @@
 .store_page_head_component {
-	padding-bottom: var(--space-lg);
-	border-bottom: var(--rule-hair) solid var(--line);
+	padding-bottom: var(--space-xs);
 }
 
 .store_page_head_component__header {

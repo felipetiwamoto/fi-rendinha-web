@@ -1,5 +1,6 @@
 import { Alert, Button, CopyButton, Skeleton, TextInput } from '@mantine/core'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMediaQuery } from '@mantine/hooks'
 import { createFileRoute } from '@tanstack/react-router'
 import { useState, type JSX } from 'react'
 import { z } from 'zod'
@@ -33,6 +34,7 @@ const slugSchema = z
 const StoreLinkFormComponent = ({ initial }: StoreLinkFormComponentProps): JSX.Element => {
 	const [slug, setSlug] = useState<string>(initial.slug)
 	const queryClient = useQueryClient()
+	const isNarrow = useMediaQuery('(max-width: 40em)')
 
 	const save = useMutation({
 		mutationFn: myStoreApi.updateProfile,
@@ -46,7 +48,8 @@ const StoreLinkFormComponent = ({ initial }: StoreLinkFormComponentProps): JSX.E
 	const slugError = slugSchema.safeParse(slug).error?.issues[0]?.message
 	const changed = slug !== initial.slug
 	const publicSlug = `${slug || initial.slug}-${initial.code}`
-	const menuPrefix = `${formatStoreUrlForDisplay(window.location.origin)}/loja/cardapio/`
+	/** No celular o começo do link não cabe dentro do campo: o link inteiro aparece logo abaixo, em "Suas páginas". */
+	const menuPrefix = isNarrow ? '/' : `${formatStoreUrlForDisplay(window.location.origin)}/loja/cardapio/`
 	const codeSuffix = `-${initial.code}`
 	const pages: StorePageLink[] = [
 		{ label: 'Cardápio', url: buildStoreUrl(publicSlug) },

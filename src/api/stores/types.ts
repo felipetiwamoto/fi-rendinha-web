@@ -82,3 +82,11 @@ export type PublicStore = {
 	tags: Tag[]
 	servicesEnabled: boolean
 }
+
+/** Uma sugestão da busca de lojas: o suficiente para reconhecer a loja e abrir a página dela. */
+export type StoreSearchResult = {
+	name: string
+	publicSlug: string
+	district: string | null
+	city: string | null
+}

@@ -12,6 +12,7 @@ import { publicStoresApi } from '../../../../../api/stores/index.ts'
 import { PhoneInputComponent } from '../../../../../components/ui/phone-input/index.tsx'
 import { OptionCardComponent } from '../../../../../components/ui/option-card/index.tsx'
 import { QueryStateComponent } from '../../../../../components/ui/query-state/index.tsx'
+import { WhatsappButtonComponent } from '../../../../../components/ui/whatsapp-button/index.tsx'
 import { formatMoney } from '../../../../../domain/money/index.ts'
 import { useSessionStore } from '../../../../../stores/session/index.ts'
 import { formatDurationMinutes, formatLongDate, formatShortDate } from '../../../../../utils/format/index.ts'
@@ -108,10 +109,12 @@ const BookingConfirmComponent = ({ slug, service, date, startTime }: BookingConf
 				error={submitted ? phoneError : undefined}
 			/>
 			{request.error && <Alert color="red">{request.error.message}</Alert>}
-			<Button type="submit" loading={request.isPending}>
+			<Button type="submit" size="lg" fullWidth loading={request.isPending}>
 				Pedir este horário
 			</Button>
-			<p className={`${block}__hint`}>O horário fica reservado para você enquanto a loja não responde.</p>
+			<p className={`${block}__hint`}>
+				O horário fica reservado para você enquanto a loja não responde. O pagamento você combina com a loja.
+			</p>
 		</form>
 	)
 }
@@ -167,102 +170,113 @@ const BookingPage = (_props: BookingPageProps): JSX.Element => {
 					storeName={store.data.profile.name}
 					title={store.data.profile.servicesPage.title}
 					description={store.data.profile.servicesPage.description}
+					actions={
+						<WhatsappButtonComponent
+							phone={store.data.profile.phone}
+							contactName={store.data.profile.name}
+							message={`Olá, vim pela página de serviços da ${store.data.profile.name} no sistema Rendinha.`}
+							label="Falar com a loja"
+						/>
+					}
 				/>
 			)}
 
-			<section className={`${block}__step`}>
-				<h2 className={`${block}__subtitle`}>1. Escolha o serviço</h2>
-				<QueryStateComponent
-					isLoading={store.isLoading || services.isLoading}
-					error={store.error ?? services.error}
-					isEmpty={(services.data ?? []).length === 0}
-					emptyTitle="Nenhum serviço disponível"
-					emptyDescription="A loja ainda não cadastrou serviços para agendar."
-					skeletonRows={2}
-					onRetry={() => void services.refetch()}
-				>
-					<div className={`${block}__services`} role="group" aria-label="Serviços">
-						{(services.data ?? []).map((service) => (
-							<OptionCardComponent
-								key={service.id}
-								title={service.name}
-								description={[service.description, formatDurationMinutes(service.durationMinutes)]
-									.filter(Boolean)
-									.join('. ')}
-								aside={formatMoney(service.priceCents)}
-								selected={service.id === servico}
-								onSelect={() => updateSearch({ servico: service.id })}
-							/>
-						))}
-					</div>
-				</QueryStateComponent>
-			</section>
-
-			{selectedService && (
+			<div className={`${block}__columns`}>
 				<section className={`${block}__step`}>
-					<h2 className={`${block}__subtitle`}>2. Escolha o dia</h2>
+					<h2 className={`${block}__subtitle`}>1. Escolha o serviço</h2>
 					<QueryStateComponent
-						isLoading={days.isLoading}
-						error={days.error}
-						isEmpty={(days.data ?? []).length === 0}
-						emptyTitle="Sem horários livres nos próximos 14 dias"
-						emptyDescription="Tente outro serviço ou fale com a loja pelo telefone."
-						skeletonRows={1}
-						onRetry={() => void days.refetch()}
+						isLoading={store.isLoading || services.isLoading}
+						error={store.error ?? services.error}
+						isEmpty={(services.data ?? []).length === 0}
+						emptyTitle="Nenhum serviço disponível"
+						emptyDescription="A loja ainda não cadastrou serviços para agendar."
+						skeletonRows={2}
+						onRetry={() => void services.refetch()}
 					>
-						<div className={`${block}__days`} role="group" aria-label="Dias com horário livre">
-							{(days.data ?? []).map((day) => (
-								<button
-									key={day.date}
-									type="button"
-									className={`${block}__day`}
-									aria-pressed={day.date === dia}
-									onClick={() => updateSearch({ servico, dia: day.date })}
-								>
-									<span className={`${block}__day_label`}>{formatShortDate(day.date)}</span>
-									<span className={`${block}__day_count`}>
-										{day.slots.length} {day.slots.length === 1 ? 'horário' : 'horários'}
-									</span>
-								</button>
+						<div className={`${block}__services`} role="group" aria-label="Serviços">
+							{(services.data ?? []).map((service) => (
+								<OptionCardComponent
+									key={service.id}
+									title={service.name}
+									description={service.description || undefined}
+									aside={
+										<>
+											<span className={`${block}__price`}>{formatMoney(service.priceCents)}</span>
+											<span className={`${block}__duration`}>
+												{formatDurationMinutes(service.durationMinutes)}
+											</span>
+										</>
+									}
+									selected={service.id === servico}
+									onSelect={() => updateSearch({ servico: service.id })}
+								/>
 							))}
 						</div>
 					</QueryStateComponent>
 				</section>
-			)}
 
-			{selectedService && selectedDay && (
-				<section className={`${block}__step`}>
-					<h2 className={`${block}__subtitle`}>3. Escolha o horário</h2>
-					<p className={`${block}__text`}>
-						{formatLongDate(selectedDay.date)}. Cada atendimento dura{' '}
-						{formatDurationMinutes(selectedService.durationMinutes)}.
-					</p>
-					<div className={`${block}__slots`} role="group" aria-label="Horários livres">
-						{selectedDay.slots.map((slot) => (
-							<Button
-								key={slot}
-								variant={slot === validStartTime ? 'filled' : 'default'}
-								aria-pressed={slot === validStartTime}
-								onClick={() => setStartTime(slot)}
-							>
-								{slot}
-							</Button>
-						))}
-					</div>
-				</section>
-			)}
+				<section className={`${block}__panel`}>
+					<h2 className={`${block}__subtitle`}>2. Escolha o dia e o horário</h2>
 
-			{selectedService && selectedDay && validStartTime && (
-				<section className={`${block}__step`}>
-					<h2 className={`${block}__subtitle`}>4. Confirme</h2>
-					<BookingConfirmComponent
-						slug={slug}
-						service={selectedService}
-						date={selectedDay.date}
-						startTime={validStartTime}
-					/>
+					{!selectedService && (
+						<p className={`${block}__text`}>Escolha um serviço para ver os dias com horário livre.</p>
+					)}
+
+					{selectedService && (
+						<QueryStateComponent
+							isLoading={days.isLoading}
+							error={days.error}
+							isEmpty={(days.data ?? []).length === 0}
+							emptyTitle="Sem horários livres nos próximos 14 dias"
+							emptyDescription="Tente outro serviço ou fale com a loja pelo WhatsApp."
+							skeletonRows={1}
+							onRetry={() => void days.refetch()}
+						>
+							<div className={`${block}__days`} role="group" aria-label="Dias com horário livre">
+								{(days.data ?? []).map((day) => (
+									<button
+										key={day.date}
+										type="button"
+										className={`${block}__day`}
+										aria-pressed={day.date === dia}
+										onClick={() => updateSearch({ servico, dia: day.date })}
+									>
+										<span className={`${block}__day_label`}>{formatShortDate(day.date)}</span>
+										<span className={`${block}__day_count`}>
+											{day.slots.length} {day.slots.length === 1 ? 'horário' : 'horários'}
+										</span>
+									</button>
+								))}
+							</div>
+						</QueryStateComponent>
+					)}
+
+					{selectedService && selectedDay && (
+						<div className={`${block}__slots`} role="group" aria-label="Horários livres">
+							{selectedDay.slots.map((slot) => (
+								<Button
+									key={slot}
+									className={`${block}__slot`}
+									variant={slot === validStartTime ? 'filled' : 'default'}
+									aria-pressed={slot === validStartTime}
+									onClick={() => setStartTime(slot)}
+								>
+									{slot}
+								</Button>
+							))}
+						</div>
+					)}
+
+					{selectedService && selectedDay && validStartTime && (
+						<BookingConfirmComponent
+							slug={slug}
+							service={selectedService}
+							date={selectedDay.date}
+							startTime={validStartTime}
+						/>
+					)}
 				</section>
-			)}
+			</div>
 		</div>
 	)
 }

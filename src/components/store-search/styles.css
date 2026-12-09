@@ -1,0 +1,35 @@
+.store_search_component {
+	width: 100%;
+}
+
+.store_search_component__dropdown {
+	padding: 4px;
+	border: var(--rule-hair) solid var(--line);
+	border-radius: var(--radius-card);
+	background: var(--surface);
+	box-shadow: var(--shadow);
+}
+
+.store_search_component__option {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 10px 12px;
+	border-radius: var(--radius-control);
+}
+
+.store_search_component__option[data-combobox-selected],
+.store_search_component__option:hover {
+	background: var(--accent-soft);
+	color: var(--text);
+}
+
+.store_search_component__name {
+	font-size: 15px;
+	font-weight: 500;
+}
+
+.store_search_component__place {
+	font-size: 13px;
+	color: var(--muted);
+}

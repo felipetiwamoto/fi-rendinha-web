@@ -1,3 +1,6 @@
+import { getMinimumDeliveryFee } from '../delivery-fee/index.ts'
+import type { DeliveryPricing } from '../delivery-fee/types.ts'
+import { formatMoney } from '../money/index.ts'
 import { getAvailableActions } from '../status-machine/index.ts'
 import type { StatusPresentation, StatusTransitions } from '../status-machine/types.ts'
 import { Fulfillment, OrderAction, OrderStatus, Viewer } from './enums.ts'
@@ -35,6 +38,15 @@ export const FULFILLMENT_LABELS: Record<Fulfillment, string> = {
 	[Fulfillment.DINE_IN]: 'Consumo no local',
 	[Fulfillment.PICKUP]: 'Retirada',
 	[Fulfillment.DELIVERY]: 'Entrega',
+}
+
+/** Linha curta embaixo de cada modalidade em "Como receber", ex.: "A partir de R$ 5,00, até 8 km". */
+export const describeFulfillment = (fulfillment: Fulfillment, deliveryPricing: DeliveryPricing): string => {
+	if (fulfillment === Fulfillment.DINE_IN) return 'Na mesa ou no balcão'
+	if (fulfillment === Fulfillment.PICKUP) return 'Você busca no balcão'
+	const minimumFee = formatMoney(getMinimumDeliveryFee(deliveryPricing))
+	const maxKm = deliveryPricing.maxDistanceKm.toLocaleString('pt-BR')
+	return `A partir de ${minimumFee}, até ${maxKm} km`
 }
 
 /** O texto diz o que a pessoa precisa fazer agora, por isso muda com quem vê e com a modalidade. */

@@ -41,10 +41,10 @@ export const ProductTableComponent = ({
 				<Table.Thead>
 					<Table.Tr>
 						<Table.Th>Produto</Table.Th>
-						<Table.Th>Categoria</Table.Th>
+						<Table.Th>Categorias</Table.Th>
 						<Table.Th>Tags</Table.Th>
 						<Table.Th className={`${block}__head--number`}>Preço</Table.Th>
-						<Table.Th>Ativo</Table.Th>
+						<Table.Th>Situação</Table.Th>
 						<Table.Th>
 							<span className="visually-hidden">Ações</span>
 						</Table.Th>

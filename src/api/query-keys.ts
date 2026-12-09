@@ -15,6 +15,7 @@ export const queryKeys = {
 	storeOrder: (orderId: string) => ['store-orders', 'detail', orderId] as const,
 	storeAppointments: (page: number) => ['store-appointments', page] as const,
 	publicStore: (slug: string) => ['public-store', slug] as const,
+	storeSearch: (query: string) => ['store-search', query] as const,
 	deliveryQuote: (slug: string, address: string) => ['delivery-quote', slug, address] as const,
 	publicServices: (slug: string) => ['public-services', slug] as const,
 	availableDays: (slug: string, serviceId: string) => ['available-days', slug, serviceId] as const,

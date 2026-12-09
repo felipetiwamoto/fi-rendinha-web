@@ -107,7 +107,7 @@ const OrdersPage = (_props: OrdersPageProps): JSX.Element => {
 				<TextInput
 					className={`${block}__search`}
 					aria-label="Buscar pedido"
-					placeholder="Buscar por número ou cliente"
+					placeholder="Cliente ou número"
 					leftSection={<IconComponent name="search" size={16} />}
 					value={search}
 					onChange={(event) => setSearch(event.currentTarget.value)}

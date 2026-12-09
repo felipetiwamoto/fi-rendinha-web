@@ -82,11 +82,6 @@
 	margin-left: auto;
 }
 
-.public_store_layout__count {
-	margin-left: 6px;
-	font-family: var(--font-mono);
-}
-
 .public_store_layout__main {
 	width: 100%;
 	max-width: var(--container);
@@ -114,8 +109,17 @@
 		padding-block: 10px;
 	}
 
+	.public_store_layout__store {
+		flex: 1 1 0;
+	}
+
 	.public_store_layout__nav {
 		order: 3;
 		width: 100%;
+	}
+
+	/* no celular fica só "Meus pedidos": quem não entrou cai no login por ele */
+	.public_store_layout__login {
+		display: none;
 	}
 }

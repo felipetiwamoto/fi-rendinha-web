@@ -96,7 +96,7 @@ const MenusPage = (_props: MenusPageProps): JSX.Element => {
 										/>
 									)}
 								>
-									Produtos
+									Escolher produtos
 								</Button>
 								{!menu.active && (
 									<Button

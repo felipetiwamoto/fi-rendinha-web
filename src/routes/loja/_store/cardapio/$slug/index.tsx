@@ -12,13 +12,10 @@ import { QueryStateComponent } from '../../../../../components/ui/query-state/in
 import { StatusBadgeComponent } from '../../../../../components/ui/status-badge/index.tsx'
 import { WhatsappButtonComponent } from '../../../../../components/ui/whatsapp-button/index.tsx'
 import { calculateCart } from '../../../../../domain/cart/index.ts'
-import { describeDeliveryPricing } from '../../../../../domain/delivery-fee/index.ts'
 import { OpeningMode } from '../../../../../domain/opening-hours/enums.ts'
 import { describeDayIntervals, getZonedMoment } from '../../../../../domain/opening-hours/index.ts'
-import { Fulfillment } from '../../../../../domain/order-status/enums.ts'
-import { FULFILLMENT_LABELS } from '../../../../../domain/order-status/index.ts'
+import { FULFILLMENT_LABELS, describeFulfillment } from '../../../../../domain/order-status/index.ts'
 import { useCart, useCartStore } from '../../../../../stores/cart/index.ts'
-import { formatDeliveryAddress } from '../../../../../utils/format/index.ts'
 import { OrderAsideComponent } from '../../-components/order-aside/index.tsx'
 import { ProductCardComponent } from '../../-components/product-card/index.tsx'
 import { StorePageHeadComponent } from '../../-components/store-page-head/index.tsx'
@@ -41,10 +38,11 @@ const describeToday = (store: PublicStore): string => {
 	return `Hoje: ${describeDayIntervals(schedule[weekday])}`
 }
 
-const describeFulfillment = (store: PublicStore, fulfillment: Fulfillment): string => {
-	if (fulfillment === Fulfillment.DELIVERY) return describeDeliveryPricing(store.deliveryPricing)
-	if (store.profile.address) return formatDeliveryAddress(store.profile.address)
-	return fulfillment === Fulfillment.PICKUP ? 'Você busca na loja.' : 'Você consome na loja.'
+/** Bairro e cidade da loja, para o cliente saber de onde sai o pedido. */
+const describeLocation = (store: PublicStore): string | null => {
+	const address = store.profile.address
+	if (!address) return null
+	return [address.district, address.city].filter(Boolean).join(', ')
 }
 
 /** Seções do cardápio com o filtro de tag aplicado; produtos sem categoria vão para "Outros". */
@@ -81,6 +79,7 @@ const StorefrontPage = (_props: StorefrontPageProps): JSX.Element => {
 	const usedTagIds = new Set(allProducts.flatMap((product) => product.tagIds))
 	const usedTags = (data?.tags ?? []).filter((item) => usedTagIds.has(item.id))
 	const hasProducts = allProducts.length > 0
+	const location = data ? describeLocation(data) : null
 	// modalidade guardada que a loja desligou depois não vale mais
 	const fulfillment =
 		data && cart.fulfillment && data.fulfillments.includes(cart.fulfillment) ? cart.fulfillment : null
@@ -117,7 +116,7 @@ const StorefrontPage = (_props: StorefrontPageProps): JSX.Element => {
 										phone={data.profile.phone}
 										contactName={data.profile.name}
 										message={buildGreeting(data.profile.name)}
-										label="WhatsApp"
+										label="Falar com a loja"
 									/>
 									{data.servicesEnabled && (
 										<Button
@@ -138,6 +137,7 @@ const StorefrontPage = (_props: StorefrontPageProps): JSX.Element => {
 									tone={data.isOpen ? 'ready' : 'stopped'}
 								/>
 								<span className={`${block}__hours`}>{describeToday(data)}</span>
+								{location && <span className={`${block}__hours`}>{location}</span>}
 							</div>
 						</StorePageHeadComponent>
 
@@ -164,7 +164,7 @@ const StorefrontPage = (_props: StorefrontPageProps): JSX.Element => {
 													key={option}
 													compact
 													title={FULFILLMENT_LABELS[option]}
-													description={describeFulfillment(data, option)}
+													description={describeFulfillment(option, data.deliveryPricing)}
 													selected={fulfillment === option}
 													onSelect={() => setFulfillment(slug, option)}
 												/>
@@ -194,11 +194,12 @@ const StorefrontPage = (_props: StorefrontPageProps): JSX.Element => {
 												role="group"
 												aria-label="Filtrar por tag"
 											>
+												<span className={`${block}__filter_label`}>Filtrar:</span>
 												{usedTags.map((item) => (
 													<button
 														key={item.id}
 														type="button"
-														className={`${block}__pill ${block}__pill--tag`}
+														className={`${block}__pill ${block}__pill--small`}
 														aria-pressed={tag === item.id}
 														onClick={() => selectTag(tag === item.id ? undefined : item.id)}
 													>
@@ -235,7 +236,7 @@ const StorefrontPage = (_props: StorefrontPageProps): JSX.Element => {
 										className={`${block}__section`}
 									>
 										<h2 className={`${block}__subtitle`}>{section.name}</h2>
-										<div className={`${block}__list`}>
+										<div className={`${block}__grid`}>
 											{section.products.map((product) => (
 												<ProductCardComponent
 													key={product.id}
@@ -259,6 +260,7 @@ const StorefrontPage = (_props: StorefrontPageProps): JSX.Element => {
 								slug={slug}
 								totals={totals}
 								isOpen={data.isOpen}
+								fulfillmentLabel={fulfillment ? FULFILLMENT_LABELS[fulfillment] : undefined}
 								onChangeQuantity={(productId, quantity) => setQuantity(slug, productId, quantity)}
 								onRemove={(productId) => removeProduct(slug, productId)}
 							/>

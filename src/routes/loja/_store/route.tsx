@@ -6,7 +6,6 @@ import { queryKeys } from '../../../api/query-keys.ts'
 import { publicStoresApi } from '../../../api/stores/index.ts'
 import { BrandComponent } from '../../../components/ui/brand/index.tsx'
 import { StoreMarkComponent } from '../../../components/ui/store-mark/index.tsx'
-import { useCartItemCount } from '../../../stores/cart/index.ts'
 import { useSessionStore } from '../../../stores/session/index.ts'
 import './styles.css'
 import type { PublicStoreLayoutProps } from './types.ts'
@@ -17,7 +16,6 @@ const block = 'public_store_layout'
 const PublicStoreLayout = (_props: PublicStoreLayoutProps): JSX.Element => {
 	// rota sem caminho próprio: o slug vem da página filha (/loja/cardapio/$slug, /loja/servicos/$slug...)
 	const { slug = '' } = useParams({ strict: false })
-	const cartCount = useCartItemCount(slug)
 	const isLogged = useSessionStore((state) => state.sessions.customer !== null)
 
 	const store = useQuery({ queryKey: queryKeys.publicStore(slug), queryFn: () => publicStoresApi.get(slug) })
@@ -51,21 +49,20 @@ const PublicStoreLayout = (_props: PublicStoreLayoutProps): JSX.Element => {
 							</Link>
 						</nav>
 					)}
-					<div className={`${block}__actions`}>
-						<Button
-							renderRoot={(props) => <Link {...props} to={isLogged ? '/conta/pedidos' : '/entrar'} />}
-							variant="subtle"
-						>
-							{isLogged ? 'Minha conta' : 'Entrar'}
+					<nav className={`${block}__actions`} aria-label="Sua conta">
+						<Button renderRoot={(props) => <Link {...props} to="/conta/pedidos" />} variant="subtle">
+							Meus pedidos
 						</Button>
-						<Button
-							renderRoot={(props) => <Link {...props} to="/loja/carrinho/$slug" params={{ slug }} />}
-							variant={cartCount > 0 ? 'filled' : 'default'}
-							aria-label={`Carrinho com ${cartCount} ${cartCount === 1 ? 'item' : 'itens'}`}
-						>
-							Carrinho <span className={`${block}__count`}>{cartCount}</span>
-						</Button>
-					</div>
+						{!isLogged && (
+							<Button
+								className={`${block}__login`}
+								renderRoot={(props) => <Link {...props} to="/entrar" />}
+								variant="default"
+							>
+								Entrar
+							</Button>
+						)}
+					</nav>
 				</div>
 			</header>
 

@@ -59,8 +59,14 @@ export const DeliveryPricingFieldsComponent = ({
 				/>
 			</div>
 			<NoticeComponent>
-				Exemplos: <span className={`${block}__examples`}>{examples.join(' · ')}</span>. A distância é estimada
-				em linha reta entre a loja e o endereço, com 30% a mais para as ruas.
+				Exemplos:{' '}
+				{examples.map((example, index) => (
+					<span key={example}>
+						<span className={`${block}__examples`}>{example}</span>
+						{index < examples.length - 1 ? ', ' : '. '}
+					</span>
+				))}
+				A distância é estimada em linha reta entre a loja e o endereço, com 30% a mais para as ruas.
 			</NoticeComponent>
 		</div>
 	)
