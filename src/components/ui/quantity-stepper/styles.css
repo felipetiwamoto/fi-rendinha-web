@@ -1,0 +1,11 @@
+.quantity_stepper_component {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2xs);
+}
+
+.quantity_stepper_component__value {
+	min-width: 3ch;
+	font-weight: 600;
+	text-align: center;
+}

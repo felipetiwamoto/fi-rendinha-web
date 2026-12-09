@@ -1,0 +1,50 @@
+.delivery_address_fields_component {
+	display: grid;
+	gap: var(--space-sm);
+}
+
+.delivery_address_fields_component__postal_code {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: var(--space-xs) var(--space-md);
+}
+
+.delivery_address_fields_component__postal_code_input {
+	width: 9.5rem;
+}
+
+.delivery_address_fields_component__link {
+	padding-bottom: var(--space-2xs);
+	font-size: var(--text-sm);
+}
+
+.delivery_address_fields_component__message {
+	margin: 0;
+	font-size: var(--text-sm);
+	color: var(--color-muted);
+}
+
+.delivery_address_fields_component__row {
+	display: grid;
+	align-items: start;
+	gap: var(--space-sm) var(--space-md);
+}
+
+.delivery_address_fields_component__row--street {
+	grid-template-columns: minmax(0, 1fr) 80px;
+}
+
+.delivery_address_fields_component__row--city {
+	grid-template-columns: 80px minmax(0, 1fr) minmax(0, 1fr);
+}
+
+@media (max-width: 30rem) {
+	.delivery_address_fields_component__row--city {
+		grid-template-columns: 80px minmax(0, 1fr);
+	}
+
+	.delivery_address_fields_component__district {
+		grid-column: 1 / -1;
+	}
+}

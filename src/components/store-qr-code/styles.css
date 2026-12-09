@@ -1,0 +1,30 @@
+.store_qr_code_component {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--mantine-spacing-md);
+	align-items: center;
+}
+
+.store_qr_code_component__image {
+	border: 1px solid var(--color-rule);
+	border-radius: var(--mantine-radius-sm);
+}
+
+.store_qr_code_component__content {
+	display: flex;
+	flex: 1 1 200px;
+	flex-direction: column;
+	gap: var(--mantine-spacing-xs);
+	min-width: 0;
+}
+
+.store_qr_code_component__link {
+	overflow-wrap: anywhere;
+	color: var(--color-ink);
+	font-size: var(--mantine-font-size-sm);
+}
+
+.store_qr_code_component__link:focus-visible {
+	outline: 2px solid var(--color-focus-ring);
+	outline-offset: 2px;
+}

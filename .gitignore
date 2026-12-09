@@ -25,3 +25,8 @@ dist-ssr
 !.vscode/
 !.vscode/settings.json
 !.vscode/extensions.json
+
+# Env (chaves da SN Auth)
+.env
+.env.*
+!.env.example

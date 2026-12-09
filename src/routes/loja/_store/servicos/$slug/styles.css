@@ -1,0 +1,108 @@
+.booking_page {
+	display: grid;
+	gap: var(--space-xl);
+}
+
+.booking_page__step {
+	display: grid;
+	gap: var(--space-sm);
+	max-width: 760px;
+}
+
+.booking_page__subtitle {
+	font-size: var(--text-lg);
+	font-weight: 600;
+}
+
+.booking_page__text {
+	color: var(--color-ink-2);
+}
+
+.booking_page__services {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+	gap: var(--space-sm);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.booking_page__service {
+	display: grid;
+	gap: var(--space-2xs);
+	width: 100%;
+	height: 100%;
+	padding: var(--space-md);
+	font: inherit;
+	color: var(--color-ink);
+	text-align: left;
+	background: var(--color-paper-2);
+	border: var(--rule-hair) solid var(--color-rule);
+	border-radius: var(--radius-card);
+	cursor: pointer;
+	transition: border-color var(--dur-micro) var(--ease-out);
+}
+
+.booking_page__service:hover {
+	border-color: var(--color-ink-2);
+}
+
+.booking_page__service:focus-visible {
+	outline: 2px solid var(--color-focus-ring);
+	outline-offset: 2px;
+}
+
+.booking_page__service--selected {
+	background: var(--color-accent-soft);
+	border-color: var(--color-ink);
+}
+
+.booking_page__service_name {
+	font-weight: 600;
+}
+
+.booking_page__service_description {
+	font-size: var(--text-sm);
+	color: var(--color-ink-2);
+}
+
+.booking_page__service_meta {
+	font-size: var(--text-sm);
+	color: var(--color-muted);
+}
+
+.booking_page__slots {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+	gap: var(--space-xs);
+}
+
+.booking_page__confirm {
+	display: grid;
+	gap: var(--space-sm);
+	justify-items: start;
+	max-width: 420px;
+	padding: var(--space-md);
+	background: var(--color-paper-2);
+	border: var(--rule-hair) solid var(--color-ink);
+	border-radius: var(--radius-card);
+}
+
+.booking_page__confirm .mantine-TextInput-root {
+	justify-self: stretch;
+}
+
+.booking_page__summary {
+	font-weight: 600;
+}
+
+.booking_page__hint {
+	font-size: var(--text-sm);
+	color: var(--color-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.booking_page__service {
+		transition: none;
+	}
+}

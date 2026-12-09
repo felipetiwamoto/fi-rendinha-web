@@ -1,0 +1,111 @@
+import { Alert, Button, Group, Skeleton, Switch } from '@mantine/core'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { createFileRoute } from '@tanstack/react-router'
+import { useState, type JSX } from 'react'
+import { queryKeys } from '../../../../api/query-keys.ts'
+import { getEnabledFulfillments, myStoreApi } from '../../../../api/stores/index.ts'
+import type { FulfillmentSettings } from '../../../../api/stores/types.ts'
+import { PageHeaderComponent } from '../../../../components/ui/page-header/index.tsx'
+import { showSuccessNotification } from '../../../../utils/notifications/index.ts'
+import { DeliveryPricingFieldsComponent } from '../-components/delivery-pricing-fields/index.tsx'
+import './styles.css'
+import type { FulfillmentFormComponentProps, FulfillmentOption, FulfillmentPageProps } from './types.ts'
+
+const block = 'fulfillment_page'
+
+const OPTIONS: FulfillmentOption[] = [
+	{
+		key: 'dineIn',
+		label: 'Consumo no local',
+		description: 'O cliente come ou bebe no seu espaço. Não pedimos endereço.',
+	},
+	{
+		key: 'pickup',
+		label: 'Retirada',
+		description: 'O cliente busca o pedido na loja. Não pedimos endereço.',
+	},
+	{
+		key: 'delivery',
+		label: 'Entrega',
+		description: 'Você leva até o cliente. A taxa sai da distância até o endereço do checkout.',
+	},
+]
+
+const FulfillmentFormComponent = ({ initial }: FulfillmentFormComponentProps): JSX.Element => {
+	const [draft, setDraft] = useState<FulfillmentSettings>(initial)
+	const queryClient = useQueryClient()
+
+	const save = useMutation({
+		mutationFn: myStoreApi.updateFulfillmentSettings,
+		onSuccess: (saved) => {
+			queryClient.setQueryData(queryKeys.fulfillmentSettings, saved)
+			showSuccessNotification('Modalidades salvas.')
+		},
+	})
+
+	const enabledCount = getEnabledFulfillments(draft).length
+	const changed = JSON.stringify(draft) !== JSON.stringify(initial)
+
+	return (
+		<div className={`${block}__form`}>
+			<ul className={`${block}__list`}>
+				{OPTIONS.map((option) => {
+					const checked = draft[option.key]
+					// a última modalidade ligada não pode ser desligada: a regra exige pelo menos uma
+					const isLastEnabled = checked && enabledCount === 1
+
+					return (
+						<li key={option.key} className={`${block}__item`}>
+							<Switch
+								size="md"
+								label={option.label}
+								description={
+									isLastEnabled
+										? 'Pelo menos uma modalidade precisa ficar ligada.'
+										: option.description
+								}
+								checked={checked}
+								disabled={isLastEnabled}
+								onChange={(event) => setDraft({ ...draft, [option.key]: event.currentTarget.checked })}
+							/>
+							{option.key === 'delivery' && checked && (
+								<div className={`${block}__fee`}>
+									<DeliveryPricingFieldsComponent
+										value={draft.deliveryPricing}
+										onChange={(deliveryPricing) => setDraft({ ...draft, deliveryPricing })}
+									/>
+								</div>
+							)}
+						</li>
+					)
+				})}
+			</ul>
+
+			{save.error && <Alert color="red">{save.error.message}</Alert>}
+
+			<Group justify="flex-end">
+				<Button loading={save.isPending} disabled={!changed} onClick={() => save.mutate(draft)}>
+					Salvar modalidades
+				</Button>
+			</Group>
+		</div>
+	)
+}
+
+const FulfillmentPage = (_props: FulfillmentPageProps): JSX.Element => {
+	const settings = useQuery({ queryKey: queryKeys.fulfillmentSettings, queryFn: myStoreApi.getFulfillmentSettings })
+
+	return (
+		<div className={block}>
+			<PageHeaderComponent
+				title="Modalidades de atendimento"
+				description="Como o cliente recebe o pedido. Ele escolhe uma destas ao finalizar a compra."
+			/>
+			{settings.error && <Alert color="red">{settings.error.message}</Alert>}
+			{settings.isLoading && <Skeleton height={320} radius="md" />}
+			{settings.data && <FulfillmentFormComponent initial={settings.data} />}
+		</div>
+	)
+}
+
+export const Route = createFileRoute('/painel/_app/atendimento/')({ component: FulfillmentPage })

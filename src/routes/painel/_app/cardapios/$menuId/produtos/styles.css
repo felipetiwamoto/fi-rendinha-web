@@ -1,0 +1,17 @@
+.menu_products_page__back {
+	display: inline-block;
+	margin-bottom: var(--space-sm);
+}
+
+.menu_products_page__columns {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-lg);
+	align-items: start;
+}
+
+@media (min-width: 60rem) {
+	.menu_products_page__columns {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}

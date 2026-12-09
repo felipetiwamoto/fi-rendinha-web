@@ -1,0 +1,65 @@
+.appointments_page__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border-top: var(--rule-hair) solid var(--color-ink);
+	background: var(--color-paper-2);
+}
+
+.appointments_page__item {
+	display: grid;
+	grid-template-columns: 12rem minmax(0, 1fr) auto;
+	align-items: start;
+	gap: var(--space-md);
+	padding: var(--space-md) var(--space-sm);
+	border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.appointments_page__time {
+	font-size: var(--text-lg);
+	font-weight: 600;
+}
+
+.appointments_page__date {
+	font-size: var(--text-sm);
+	color: var(--color-muted);
+}
+
+.appointments_page__content {
+	display: grid;
+	gap: var(--space-2xs);
+	justify-items: start;
+	min-width: 0;
+}
+
+.appointments_page__service {
+	font-weight: 600;
+	overflow-wrap: break-word;
+}
+
+.appointments_page__price {
+	margin-left: var(--space-xs);
+	font-weight: 400;
+	color: var(--color-ink-2);
+}
+
+.appointments_page__customer {
+	font-size: var(--text-sm);
+	color: var(--color-ink-2);
+}
+
+.appointments_page__actions {
+	display: grid;
+	gap: var(--space-xs);
+	justify-items: end;
+}
+
+@media (max-width: 48rem) {
+	.appointments_page__item {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.appointments_page__actions {
+		justify-items: start;
+	}
+}

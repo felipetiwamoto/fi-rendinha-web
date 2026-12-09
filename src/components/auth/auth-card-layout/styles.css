@@ -1,0 +1,38 @@
+.auth_card_layout_component {
+	min-height: 100dvh;
+	display: grid;
+	place-items: center;
+	padding: var(--space-lg) var(--space-md);
+}
+
+.auth_card_layout_component__content {
+	display: grid;
+	gap: var(--space-lg);
+	width: 100%;
+	max-width: 420px;
+}
+
+.auth_card_layout_component__brand,
+.auth_card_layout_component__footer {
+	display: flex;
+	justify-content: center;
+	text-align: center;
+	font-size: var(--text-sm);
+	color: var(--color-muted);
+}
+
+/* o cartão do caderno: papel claro, anel de tinta e a sombra que levanta */
+.auth_card_layout_component__card {
+	padding: var(--space-lg);
+	border-radius: var(--radius-entry);
+	background: var(--color-paper-2);
+	box-shadow:
+		0 0 0 1px var(--color-ink),
+		var(--shadow-lift);
+}
+
+@media (min-width: 40rem) {
+	.auth_card_layout_component__card {
+		padding: var(--space-xl);
+	}
+}

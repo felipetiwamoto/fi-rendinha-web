@@ -1,0 +1,39 @@
+.status_badge_component {
+	display: inline-flex;
+	align-items: center;
+	min-height: 26px;
+	padding: 0 var(--space-xs);
+	border-radius: var(--radius-pill);
+	border: var(--rule-hair) solid transparent;
+	font-size: var(--text-sm);
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+/* esperando alguém agir: a única hora em que o tangerina aparece fora de um botão */
+.status_badge_component--waiting {
+	background: var(--color-accent);
+	color: var(--color-accent-ink);
+}
+
+.status_badge_component--active {
+	background: var(--color-accent-soft);
+	color: var(--color-ink);
+}
+
+.status_badge_component--ready {
+	background: var(--color-green-soft);
+	color: var(--color-green);
+	border-color: color-mix(in oklab, var(--color-green) 30%, transparent);
+}
+
+.status_badge_component--done {
+	background: var(--color-paper-3);
+	color: var(--color-ink-2);
+}
+
+.status_badge_component--stopped {
+	background: transparent;
+	color: var(--color-muted);
+	border-color: var(--color-rule);
+}

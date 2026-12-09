@@ -1,0 +1,61 @@
+.customer_orders_page__list {
+	display: grid;
+	gap: var(--space-sm);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.customer_orders_page__link {
+	display: grid;
+	gap: var(--space-xs);
+	justify-items: start;
+	padding: var(--space-md);
+	color: var(--color-ink);
+	text-decoration: none;
+	background: var(--color-paper-2);
+	border: var(--rule-hair) solid var(--color-rule);
+	border-radius: var(--radius-card);
+	transition: border-color var(--dur-micro) var(--ease-out);
+}
+
+.customer_orders_page__link:hover {
+	border-color: var(--color-ink);
+}
+
+.customer_orders_page__link:focus-visible {
+	outline: 2px solid var(--color-focus-ring);
+	outline-offset: 2px;
+}
+
+.customer_orders_page__header {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--space-sm);
+	justify-self: stretch;
+}
+
+.customer_orders_page__title {
+	min-width: 0;
+	font-weight: 600;
+	overflow-wrap: break-word;
+}
+
+.customer_orders_page__total {
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.customer_orders_page__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-md);
+	font-size: var(--text-sm);
+	color: var(--color-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.customer_orders_page__link {
+		transition: none;
+	}
+}

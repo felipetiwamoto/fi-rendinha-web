@@ -1,0 +1,38 @@
+.opening_hours_page__form {
+	display: grid;
+	gap: var(--space-xl);
+	max-width: 720px;
+}
+
+.opening_hours_page__mode,
+.opening_hours_page__schedule {
+	display: grid;
+	gap: var(--space-sm);
+}
+
+.opening_hours_page__mode_header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-sm);
+}
+
+.opening_hours_page__subtitle {
+	font-size: var(--text-lg);
+}
+
+.opening_hours_page__mode_description {
+	font-size: var(--text-sm);
+	color: var(--color-muted);
+}
+
+/* a barra de salvar acompanha a rolagem: a lista de dias é longa */
+.opening_hours_page__footer {
+	position: sticky;
+	bottom: 0;
+	z-index: var(--z-sticky);
+	padding: var(--space-sm) 0;
+	background: var(--color-paper);
+	border-top: var(--rule-hair) solid var(--color-ink);
+}

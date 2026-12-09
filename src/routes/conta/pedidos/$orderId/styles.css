@@ -1,0 +1,31 @@
+.customer_order_page__layout {
+	display: grid;
+	gap: var(--space-xl);
+	max-width: 640px;
+}
+
+.customer_order_page__head {
+	display: grid;
+	gap: var(--space-sm);
+	justify-items: start;
+}
+
+.customer_order_page__title {
+	font-family: var(--font-display);
+	font-size: var(--text-3xl);
+	font-weight: 800;
+}
+
+.customer_order_page__store {
+	color: var(--color-ink-2);
+}
+
+.customer_order_page__section {
+	display: grid;
+	gap: var(--space-sm);
+}
+
+.customer_order_page__subtitle {
+	font-size: var(--text-lg);
+	font-weight: 600;
+}

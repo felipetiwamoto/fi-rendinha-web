@@ -1,0 +1,21 @@
+.delivery_pricing_fields_component {
+	display: grid;
+	gap: var(--space-xs);
+}
+
+.delivery_pricing_fields_component__fields {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--space-sm);
+}
+
+.delivery_pricing_fields_component__hint {
+	font-size: var(--text-sm);
+	color: var(--color-muted);
+}
+
+@media (max-width: 40rem) {
+	.delivery_pricing_fields_component__fields {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

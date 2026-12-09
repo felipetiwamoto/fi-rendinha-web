@@ -1,0 +1,8 @@
+.customer_data_page__form {
+	max-width: 640px;
+}
+
+.customer_data_page__section {
+	display: grid;
+	gap: var(--space-sm);
+}

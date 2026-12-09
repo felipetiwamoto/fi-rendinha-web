@@ -1,0 +1,70 @@
+.weekly_schedule_editor_component {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
+	border-top: var(--rule-hair) solid var(--color-ink);
+}
+
+.weekly_schedule_editor_component__day {
+	display: grid;
+	gap: var(--space-xs);
+	padding: var(--space-md) 0;
+	border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.weekly_schedule_editor_component__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-sm);
+}
+
+.weekly_schedule_editor_component__title {
+	font-size: var(--text-md);
+	line-height: 1.3;
+}
+
+.weekly_schedule_editor_component__empty {
+	font-size: var(--text-sm);
+	color: var(--color-muted);
+}
+
+.weekly_schedule_editor_component__list {
+	display: grid;
+	gap: var(--space-xs);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.weekly_schedule_editor_component__item {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-xs);
+}
+
+.weekly_schedule_editor_component__time {
+	width: 128px;
+}
+
+.weekly_schedule_editor_component__time input {
+	font-family: var(--font-outlier);
+	font-variant-numeric: tabular-nums;
+}
+
+.weekly_schedule_editor_component__separator {
+	font-size: var(--text-sm);
+	color: var(--color-muted);
+}
+
+.weekly_schedule_editor_component__hint {
+	flex-basis: 100%;
+	font-size: var(--text-sm);
+	color: var(--color-muted);
+}
+
+.weekly_schedule_editor_component__error {
+	font-size: var(--text-sm);
+	color: var(--color-error);
+}

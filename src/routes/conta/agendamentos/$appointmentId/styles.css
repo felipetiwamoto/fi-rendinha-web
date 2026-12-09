@@ -1,0 +1,54 @@
+.customer_appointment_page__layout {
+	display: grid;
+	gap: var(--space-xl);
+	max-width: 640px;
+}
+
+.customer_appointment_page__head {
+	display: grid;
+	gap: var(--space-sm);
+	justify-items: start;
+}
+
+.customer_appointment_page__title {
+	font-family: var(--font-display);
+	font-size: var(--text-3xl);
+	font-weight: 800;
+	overflow-wrap: break-word;
+	min-width: 0;
+}
+
+.customer_appointment_page__when {
+	font-size: var(--text-lg);
+	font-weight: 600;
+}
+
+.customer_appointment_page__store {
+	color: var(--color-ink-2);
+}
+
+.customer_appointment_page__facts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-xl);
+	margin: 0;
+}
+
+.customer_appointment_page__facts dd {
+	margin: 0;
+}
+
+.customer_appointment_page__label {
+	font-size: var(--text-sm);
+	color: var(--color-muted);
+}
+
+.customer_appointment_page__section {
+	display: grid;
+	gap: var(--space-sm);
+}
+
+.customer_appointment_page__subtitle {
+	font-size: var(--text-lg);
+	font-weight: 600;
+}

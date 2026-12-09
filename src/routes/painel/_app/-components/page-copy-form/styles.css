@@ -1,0 +1,7 @@
+.page_copy_form_component {
+	max-width: 640px;
+}
+
+.page_copy_form_component__link {
+	font-size: var(--text-sm);
+}

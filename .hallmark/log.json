@@ -1,0 +1,28 @@
+[
+  {
+    "shape": "app screen",
+    "theme": "furrow",
+    "axes": "light/grotesk-sans/warm",
+    "hero": "store name set large on manila, open/closed key",
+    "nav": "panel: top bar + side menu folding under 60rem; public: sticky bar with cart key; customer: underline tabs",
+    "footer": "wordmark line",
+    "imagery": "none (text-led by rule)",
+    "photos": [],
+    "entry": "public store, cart, checkout, booking, customer area, store panel",
+    "fingerprint": "furrow-app-ledger",
+    "sections": [
+      "storefront",
+      "cart",
+      "checkout",
+      "booking",
+      "orders ledger",
+      "appointments",
+      "customer orders"
+    ],
+    "signature": "the order queue as a ruled ledger",
+    "waived": ["39b"],
+    "prompt": "Rendinha: loja de bairro com pedidos, cardapio e agendamentos",
+    "date": "2026-12-08",
+    "mode": "build"
+  }
+]
